@@ -1,0 +1,44 @@
+# Rahasia & kredensial
+.env
+*.key
+credentials.json
+kaggle.json
+
+# Dataset (hanya di root, supaya modul kode bernama "data" tidak ikut terabaikan)
+/data/
+/chest_xray/
+*.zip
+
+# Bobot model & keluaran training
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.keras
+runs/
+wandb/
+
+# Environment & cache
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Editor & sistem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# File sementara
+*.tmp
+*.log
+*.bak
+
+# Dokumen rujukan, tidak dibagikan di repository
+docs/Ringkasan_Tugas_Besar_Deep_Learning.pdf
+docs/paper-rujukan.pdf
+
+# Catatan internal kelompok
+docs/questions.md
