@@ -11,8 +11,8 @@ Paper: <https://doi.org/10.1371/journal.pone.0308758>, studi kasus 1 (chest X-ra
 | 3.2.2        | Input 224 × 224                         | `src/data.py`      | belum  |
 | 3.2.2        | Scheduler `ReduceLROnPlateau`           | `src/train.py`     | belum  |
 | 3.2.1        | Accuracy, precision, recall, F1-score   | `src/evaluate.py`  | belum  |
-| Tabel 1      | Hasil pada test set                     | `results/`         | belum  |
-| 3.3          | Grad-CAM dan LIME                       | belum ditentukan   | belum  |
+| Tabel 1      | Hasil pada test set                     | `src/summary.py`, `results/` | belum  |
+| 3.3          | Grad-CAM (LIME belum ditentukan)        | `src/xai.py`       | belum  |
 
 ## Perbedaan dengan paper
 
