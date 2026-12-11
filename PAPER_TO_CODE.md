@@ -6,7 +6,7 @@ Tiga sumber yang dipetakan:
 
 - **Paper**: teks paper, bagian 3.1 sampai 3.3.
 - **Kode penulis**: notebook lampiran [S1 File](https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0308758.s001) (`Pneumonia_Detection_from_X_rays_with_XAI.ipynb`). Nomor sel dihitung dari 1.
-- **Notebook kita**: [notebooks/baseline_mobilenetv2.ipynb](notebooks/baseline_mobilenetv2.ipynb). Ditunjuk dengan nomor bagian (§).
+- **Notebook kita**: [baseline/baseline_mobilenetv2.ipynb](baseline/baseline_mobilenetv2.ipynb). Ditunjuk dengan nomor bagian (§).
 
 ## 1. Ringkasan
 

@@ -44,15 +44,23 @@ replikasi-chestXray/
 ├── PAPER_TO_CODE.md                   # peta bagian paper -> kode dan perbedaannya
 ├── CHANGELOG.md
 ├── paper/                             # paper rujukan
-├── notebooks/
+├── docs/                              # bahan laporan kemajuan
+├── baseline/
 │   ├── baseline_mobilenetv2.ipynb     # baseline reproduksi paper
-└── results/
-    ├── baseline_mobilenetv2/          # metrik, riwayat latih, dan gambar baseline
+│   └── hasil/                         # metrik, riwayat latih, dan gambar baseline
+└── eksperimen/
+    ├── E1/                            # satu folder per anggota
+    │   ├── README.md                  # rancangan, hasil, dan analisis
+    │   ├── E1.ipynb                   # salinan baseline dengan satu perubahan
+    │   └── hasil/                     # metrik dan gambar hasil eksperimen
+    └── E2/ … E5/
 ```
+
+Semua notebook mandiri (tidak bergantung pada file lain di repository) dan dijalankan di Google Colab dengan GPU T4.
 
 ## Baseline
 
-[notebooks/baseline_mobilenetv2.ipynb](notebooks/baseline_mobilenetv2.ipynb) mengikuti kode penulis: Keras 2 (`tf_keras`), MobileNetV2 berbobot ImageNet, 53 layer pertama dibekukan, head GAP → Dropout 0,5 → Dense 256 (L2) → Dropout 0,5 → Dense 2, input 224 × 224, augmentasi zoom 0,1, Adam (learning rate 0,001, decay 0,0001), batch 32, `ReduceLROnPlateau`, early stopping, maksimal 20 epoch. Seperti kode penulis, test set juga dipakai sebagai data validasi.
+[baseline/baseline_mobilenetv2.ipynb](baseline/baseline_mobilenetv2.ipynb) mengikuti kode penulis: Keras 2 (`tf_keras`), MobileNetV2 berbobot ImageNet, 53 layer pertama dibekukan, head GAP → Dropout 0,5 → Dense 256 (L2) → Dropout 0,5 → Dense 2, input 224 × 224, augmentasi zoom 0,1, Adam (learning rate 0,001, decay 0,0001), batch 32, `ReduceLROnPlateau`, early stopping, maksimal 20 epoch. Seperti kode penulis, test set juga dipakai sebagai data validasi.
 
 Menjalankan:
 
@@ -61,17 +69,17 @@ Menjalankan:
 3. Isi kredensial Kaggle: upload `kaggle.json`, atau tambahkan `KAGGLE_USERNAME` dan `KAGGLE_KEY` di menu Secrets.
 4. **Runtime → Run all** (sekitar 15 menit).
 
-Sel terakhir menyimpan hasil ke `MyDrive/hasil/baseline_mobilenetv2/`: model, `history.csv`, `metrics.json`, `kurva_latih.png`, `confusion_matrix.png`, dan `roc.png`.
+Sel terakhir menyimpan hasil ke `MyDrive/hasil/baseline_mobilenetv2/`: model, `history.csv`, `metrics.json`, `kurva_latih.png`, `confusion_matrix.png`, dan `roc.png`. Salinannya (tanpa model) ada di [baseline/hasil/](baseline/hasil/).
 
 ## Eksperimen tambahan
 
-Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota memegang satu eksperimen dan mengisi kolom `(isi)`.
+Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota mengusulkan dan mengerjakan satu eksperimen di foldernya sendiri, `eksperimen/E<n>/`, lalu mengisi kolom `(isi)`.
 
 ### Aturan bersama
 
-- Mulai dari salinan `baseline_mobilenetv2.ipynb`, simpan di `notebooks/experiments/E<n>/`.
+- Kerjakan di `eksperimen/E<n>/E<n>.ipynb`: salinan baseline yang sudah menyimpan hasil ke `MyDrive/hasil/E<n>/`.
 - Ubah **satu hal saja**; bagian lain, termasuk seed 42 dan pembagian data, tetap sama dengan baseline.
-- Ganti `DRIVE_DIR` di sel terakhir menjadi `.../hasil/E<n>_<nama-singkat>` agar tidak menimpa hasil baseline.
+- Salin `metrics.json`, `history.csv`, dan gambar hasil ke `eksperimen/E<n>/hasil/` (file model tidak di-commit).
 - Bandingkan dengan **baseline**, bukan dengan angka paper.
 - Satu citra uji bernilai 0,16 poin (624 citra). Selisih di bawah 1 poin (±6 citra) pada satu seed belum boleh disebut perbaikan.
 - Hasil yang tidak naik tetap dilaporkan, beserta dugaan penyebabnya.
@@ -83,6 +91,8 @@ Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota memegang satu eksp
 | E1 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 | E2 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 | E3 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E4 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E5 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 
 Catatan untuk pengisi:
 
@@ -90,7 +100,7 @@ Catatan untuk pengisi:
 - **Perubahan kami:** tulis tepatnya apa yang diganti dan nilai parameternya.
 - **Alasan / hipotesis:** tulis masalah di baseline yang ingin diperbaiki dan metrik yang diharapkan naik.
 - **Hasil:** isi accuracy, precision, recall, dan F1, lalu selisihnya terhadap baseline.
-- Rincian (konfigurasi, tabel, kurva, analisis, keterbatasan) ditulis di `results/experiments/E<n>/README.md`.
+- Rincian (konfigurasi, tabel, kurva, analisis, keterbatasan) ditulis di `eksperimen/E<n>/README.md`.
 
 ## Hasil
 
@@ -103,4 +113,6 @@ Semua angka pada test set (624 citra), seed 42, satu kali pelatihan.
 | E1 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 | E2 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 | E3 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E4 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E5 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 
