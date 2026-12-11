@@ -4,15 +4,15 @@
 
 Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut Teknologi Sumatera.
 
-## Kelompok
+## Daftar Anggota Kelompok
 
-| No | Nama | NIM | Bagian |
-|----|------|-----|--------|
-| 1 | (isi) | (isi) | E1 |
-| 2 | (isi) | (isi) | E2 |
-| 3 | (isi) | (isi) | E3 |
-| 4 | (isi) | (isi) | E4 |
-| 5 | (isi) | (isi) | E5 |
+| No  | Nama  | NIM   | Bagian |
+| --- | ----- | ----- | ------ |
+| 1   | (isi) | (isi) | E1     |
+| 2   | (isi) | (isi) | E2     |
+| 3   | (isi) | (isi) | E3     |
+| 4   | (isi) | (isi) | E4     |
+| 5   | (isi) | (isi) | E5     |
 
 </div>
 
@@ -34,10 +34,10 @@ Kermany, D., Zhang, K., & Goldbaum, M. (2018). _Labeled Optical Coherence Tomogr
 
 Notebook mengunduh salinan Kaggle yang dirujuk paper: <https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia> (sekitar 2,3 GB, tidak disimpan di repository).
 
-| Folder   | NORMAL | PNEUMONIA | Dipakai sebagai |
-| -------- | -----: | --------: | --------------- |
-| `train/` |  1.341 |     3.875 | data latih |
-| `val/`   |      8 |         8 | tidak dipakai |
+| Folder   | NORMAL | PNEUMONIA | Dipakai sebagai       |
+| -------- | -----: | --------: | --------------------- |
+| `train/` |  1.341 |     3.875 | data latih            |
+| `val/`   |      8 |         8 | tidak dipakai         |
 | `test/`  |    234 |       390 | data validasi dan uji |
 
 ## Struktur repository
@@ -90,13 +90,13 @@ Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota mengusulkan dan me
 
 ### Daftar eksperimen
 
-| ID | Kategori | Yang dilakukan baseline | Perubahan kami | Alasan / hipotesis | PIC | Hasil |
-|----|----------|-------------------------|----------------|--------------------|-----|-------|
-| E1 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E2 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E3 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E4 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E5 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| ID  | Kategori | Yang dilakukan baseline | Perubahan kami | Alasan / hipotesis | PIC   | Hasil |
+| --- | -------- | ----------------------- | -------------- | ------------------ | ----- | ----- |
+| E1  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
+| E2  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
+| E3  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
+| E4  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
+| E5  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
 
 Catatan untuk pengisi:
 
@@ -110,13 +110,12 @@ Catatan untuk pengisi:
 
 Semua angka pada test set (624 citra), seed 42, satu kali pelatihan.
 
-| Model | Accuracy | Precision | Recall | F1 | Status vs paper |
-|-------|---------:|----------:|-------:|---:|-----------------|
-| Paper (Tabel 1) | 91,03% | 88,13% | 98,97% | 93,24% | target |
-| Baseline (epoch terbaik 2 dari 5) | 94,55% | 95,18% | 96,15% | 95,66% | Tercapai (accuracy 103,9%, F1 102,6%) |
-| E1 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E2 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E3 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E4 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-| E5 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
-
+| Model                             | Accuracy | Precision | Recall |     F1 | Status vs paper                       |
+| --------------------------------- | -------: | --------: | -----: | -----: | ------------------------------------- |
+| Paper (Tabel 1)                   |   91,03% |    88,13% | 98,97% | 93,24% | target                                |
+| Baseline (epoch terbaik 2 dari 5) |   94,55% |    95,18% | 96,15% | 95,66% | Tercapai (accuracy 103,9%, F1 102,6%) |
+| E1 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
+| E2 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
+| E3 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
+| E4 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
+| E5 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
