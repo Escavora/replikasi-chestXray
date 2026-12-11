@@ -1,0 +1,7 @@
+augmentasi,accuracy,FP,FN,p_pneumonia NORMAL,p_pneumonia PNEUMONIA
+kontrol (tanpa augmentasi),0.9359,33,7,0.1401,0.9787
+"zoom 0,1",0.8285,107,0,0.4507,0.9997
+rotasi 5,0.859,87,1,0.3661,0.9979
+"geser 0,05",0.851,90,3,0.3962,0.9911
+"kecerahan 0,95-1,05",0.9375,33,6,0.1405,0.9782
+semua (seperti TTA),0.8301,106,0,0.4535,0.9993
