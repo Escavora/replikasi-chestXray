@@ -1,0 +1,10 @@
+[ensemble seed [42, 43, 44]] test acc 94.71% | F1 95.84%
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9548    0.9017    0.9275       234
+   PNEUMONIA     0.9429    0.9744    0.9584       390
+
+    accuracy                         0.9471       624
+   macro avg     0.9488    0.9380    0.9429       624
+weighted avg     0.9474    0.9471    0.9468       624
