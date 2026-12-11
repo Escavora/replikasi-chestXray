@@ -116,6 +116,7 @@ Semua angka pada test set (624 citra), seed 42, satu kali pelatihan, kecuali E3 
 | Baseline (epoch terbaik 2 dari 5) |   94,55% |    95,18% | 96,15% | 95,66% | Tercapai (accuracy 103,9%, F1 102,6%) |
 | E1 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
 | E2 — augmentasi sedang (E2b)      |   93,59% |    92,07% | 98,21% | 95,04% | Tercapai (accuracy 102,8%, F1 101,9%) |
+| E2 — E2b, rata-rata 3 seed        |   88,84% |    94,38% | 87,78% | 90,27% | Tercapai (accuracy 97,6%, F1 96,8%)   |
 | E3 — Blok SE, ensemble 3 seed     |   94,71% |    94,29% | 97,44% | 95,84% | Tercapai (accuracy 104,0%, F1 102,8%) |
 | E3 — Blok SE, rata-rata 3 seed    |   92,47% |    92,35% | 96,41% | 94,19% | Tercapai (accuracy 101,6%, F1 101,0%) |
 | E4 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
