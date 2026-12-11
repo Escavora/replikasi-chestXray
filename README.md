@@ -10,7 +10,7 @@ Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut
 | --- | ----- | ----- | ------ |
 | 1   | (isi) | (isi) | E1     |
 | 2   | (isi) | (isi) | E2     |
-| 3   | (isi) | (isi) | E3     |
+| 3   | Elfa Noviana Sari | 123140066 | E3     |
 | 4   | (isi) | (isi) | E4     |
 | 5   | (isi) | (isi) | E5     |
 
@@ -94,7 +94,7 @@ Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota mengusulkan dan me
 | --- | -------- | ----------------------- | -------------- | ------------------ | ----- | ----- |
 | E1  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
 | E2  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
-| E3  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
+| E3  | Arsitektur | Fitur MobileNetV2 langsung masuk head (GAP → Dense) | Blok Squeeze-and-Excitation (rasio 16) di antara MobileNetV2 dan head; dievaluasi dengan 3 seed (42, 43, 44) + ensemble | Channel attention memperkuat channel fitur yang relevan; Fırat & Üzen (2024) melaporkan kenaikan akurasi 1,03 poin. Diharapkan accuracy dan F1 naik | Elfa Noviana Sari | Ensemble: acc 94,71%, F1 95,84% (+0,16 / +0,18 vs baseline, belum signifikan). [Rincian](eksperimen/E3/README.md) |
 | E4  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
 | E5  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
 
@@ -108,7 +108,7 @@ Catatan untuk pengisi:
 
 ## Hasil
 
-Semua angka pada test set (624 citra), seed 42, satu kali pelatihan.
+Semua angka pada test set (624 citra), seed 42, satu kali pelatihan, kecuali E3 (3 seed + ensemble).
 
 | Model                             | Accuracy | Precision | Recall |     F1 | Status vs paper                       |
 | --------------------------------- | -------: | --------: | -----: | -----: | ------------------------------------- |
@@ -116,6 +116,7 @@ Semua angka pada test set (624 citra), seed 42, satu kali pelatihan.
 | Baseline (epoch terbaik 2 dari 5) |   94,55% |    95,18% | 96,15% | 95,66% | Tercapai (accuracy 103,9%, F1 102,6%) |
 | E1 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
 | E2 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
-| E3 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
+| E3 — Blok SE, ensemble 3 seed     |   94,71% |    94,29% | 97,44% | 95,84% | Tercapai (accuracy 104,0%, F1 102,8%) |
+| E3 — Blok SE, rata-rata 3 seed    |   92,47% |    92,35% | 96,41% | 94,19% | Tercapai (accuracy 101,6%, F1 101,0%) |
 | E4 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
 | E5 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
