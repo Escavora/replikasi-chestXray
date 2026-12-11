@@ -21,7 +21,7 @@ Augmentasi data latih diperkaya dengan rotasi, geser, dan kecerahan dalam dua ti
 
 - E2b seed 42 mencapai 102,8% dari akurasi paper (**tercapai**), tetapi setara dengan baseline (−0,96 poin).
 - Pada rata-rata 3 seed, E2b lebih rendah dan jauh kurang stabil dari baseline. Augmentasi yang lebih bervariasi **tidak terbukti** meningkatkan kinerja.
-- Temuan utama: pelatihan berhenti terlalu dini saat val_loss masih bergejolak, dan model rapuh terhadap transformasi geometrik kecil saat uji, termasuk baseline.
+- Temuan utama: pelatihan berhenti terlalu dini saat val_loss masih bergejolak, dan model mudah salah menebak citra normal ketika citra uji sedikit diputar, digeser, atau di-zoom, termasuk baseline.
 
 ## 1. Latar Belakang dan Hipotesis
 
@@ -63,7 +63,7 @@ Augmentasi hanya untuk data latih; data uji tidak diubah. Dua tingkat kekuatan (
 
 1. **Hasil utama:** E2a dan E2b dengan seed 42 dan pembagian data baseline, sesuai aturan kelompok.
 2. **Evaluasi 3 seed:** E2a dijalankan dua kali dengan seed 42 dan hasilnya berbeda (93,75% dan 93,43%), sehingga satu run tidak cukup. Baseline dan E2b dilatih dengan seed 42, 43, dan 44 memakai notebook yang sama (`VARIAN = 'baseline'` atau `'E2b'`), lalu dilaporkan rata-rata ± simpangan baku. Baseline seed 42 memakai hasil di [baseline/hasil/](../../baseline/hasil/).
-3. **Test-Time Augmentation (TTA):** setiap citra uji diprediksi 1 kali tanpa augmentasi dan 5 kali dengan augmentasi ringan (setara E2a), lalu probabilitasnya dirata-rata. Ditambah **diagnosis TTA**: setiap jenis augmentasi diuji sendiri, ditambah kontrol tanpa augmentasi untuk memastikan pipeline-nya benar. TTA dilaporkan terpisah, bukan angka utama.
+3. **Test-Time Augmentation (TTA):** setiap citra uji diprediksi 1 kali tanpa augmentasi dan 5 kali dengan augmentasi ringan (setara E2a), lalu probabilitasnya dirata-rata. Ditambah **diagnosis TTA**: setiap jenis augmentasi diuji sendiri, ditambah kontrol tanpa augmentasi untuk memastikan kode TTA-nya benar. TTA dilaporkan terpisah, bukan angka utama.
 
 ## 3. Cara Menjalankan
 
@@ -162,16 +162,16 @@ Penyebabnya adalah kombinasi callback dari kode penulis: learning rate awal 0,00
 
 AUC dari probabilitas hampir sama (baseline 98,28%, E2b 97,55%). E2b seed 43 punya AUC 97,16% walaupun accuracy-nya 80,29%: model masih bisa memisahkan kelas, tetapi probabilitasnya condong ke NORMAL sehingga 117 pneumonia terlewat pada ambang 0,5. Kesalahan utama berasal dari bobot yang dipilih saat pelatihan terhenti, bukan dari kemampuan model memisahkan kelas.
 
-### 5.4 Kerapuhan terhadap transformasi geometrik
+### 5.4 Prediksi berubah saat citra uji diputar, digeser, atau di-zoom
 
-Pada kelima model yang didiagnosis, termasuk baseline yang hanya dilatih dengan zoom, rotasi/geser/zoom kecil pada citra uji menaikkan FP 2–5 kali lipat, sedangkan kecerahan tidak berpengaruh. Kontrol selalu sama dengan hasil tanpa TTA, jadi pipeline TTA tidak bermasalah. Kerapuhan ini bukan akibat augmentasi E2.
+Kelima model yang diuji, termasuk baseline yang hanya dilatih dengan zoom, mulai salah menebak citra normal sebagai pneumonia ketika citra uji sedikit diputar, digeser, atau di-zoom: jumlah FP naik 2–5 kali lipat. Mengubah kecerahan tidak berpengaruh. Hasil kontrol (citra tanpa augmentasi) selalu sama dengan hasil tanpa TTA, jadi kode TTA-nya benar. Karena baseline juga mengalaminya, masalah ini tidak disebabkan oleh augmentasi E2.
 
 Dugaan penyebab (belum diuji):
 
-- Transformasi geometrik melibatkan interpolasi yang sedikit mengaburkan tekstur paru, ditambah artefak tepi dari `fill_mode='nearest'` (pita "coretan" di tepi citra, terlihat pada contoh augmentasi di atas). Paru normal yang agak buram bisa mirip opasitas berkabut pada pneumonia.
-- Citra NORMAL di test set mungkin berbeda karakter dari data latih, sehingga keputusan model untuk kelas ini mudah bergeser.
+- Saat citra diputar, digeser, atau di-zoom, nilai piksel dihitung ulang dari piksel di sekitarnya, sehingga citra menjadi sedikit buram. Saat digeser, bagian tepi yang kosong diisi dengan mengulang piksel paling pinggir (`fill_mode='nearest'`), sehingga muncul garis-garis di tepi citra (terlihat pada contoh augmentasi di atas). Paru normal yang agak buram bisa terlihat mirip paru pneumonia yang tampak berkabut.
+- Citra NORMAL di test set mungkin berbeda dari citra NORMAL di data latih, sehingga tebakan model untuk kelas ini mudah berubah.
 
-Akibatnya TTA dengan augmentasi geometrik memperburuk model yang sudah baik (E2b seed 42: 93,59% → 85,26%). Pada E2b seed 43 TTA justru menaikkan accuracy (80,29% → 91,35%), karena dorongan ke pneumonia kebetulan mengimbangi model yang condong ke NORMAL; ini bukan perbaikan yang bisa diandalkan.
+Akibatnya, TTA justru menurunkan hasil model yang sudah bagus (E2b seed 42: 93,59% → 85,26%). Pada E2b seed 43, TTA malah menaikkan accuracy (80,29% → 91,35%). Model ini sebelumnya terlalu sering menebak NORMAL, dan TTA kebetulan menggeser tebakannya ke arah pneumonia. Ini kebetulan, bukan perbaikan yang bisa diandalkan.
 
 ### 5.5 Overfitting
 
@@ -184,7 +184,7 @@ Akurasi latih E2a dan E2b tetap mencapai 99,4–99,6%, hampir sama dengan baseli
 | E2a run 1 dan run 2 (seed 42, kode sama) | Mengulang hasil | 93,75% dan 93,43% | Satu run tidak dapat diulang persis; dasar evaluasi 3 seed |
 | E2a ringan vs E2b sedang (seed 42) | Ablasi kekuatan augmentasi | E2a 93,43% / F1 94,75%; E2b 93,59% / F1 95,04% | Selisih di bawah 1 poin; val_loss terbaik turun seiring kekuatan augmentasi, tetapi hanya pada seed 42 |
 | TTA (1 asli + 5 augmentasi ringan) | Menstabilkan prediksi | E2a dan E2b turun 4–8 poin; FN menjadi 0 | TTA geometrik tidak cocok untuk model ini |
-| Diagnosis TTA per jenis augmentasi | Mencari penyebab TTA memburuk | Rotasi/geser/zoom menaikkan FP 2–5 kali lipat; kecerahan tidak | Model, termasuk baseline, rapuh terhadap transformasi geometrik |
+| Diagnosis TTA per jenis augmentasi | Mencari penyebab TTA memburuk | Rotasi/geser/zoom menaikkan FP 2–5 kali lipat; kecerahan tidak | Model, termasuk baseline, mudah salah ketika citra uji sedikit diputar, digeser, atau di-zoom |
 
 ## 7. Kesimpulan
 
@@ -192,14 +192,14 @@ Akurasi latih E2a dan E2b tetap mencapai 99,4–99,6%, hampir sama dengan baseli
 2. Augmentasi yang lebih bervariasi tidak terbukti meningkatkan kinerja: pada rata-rata 3 seed, E2b lebih rendah dan jauh kurang stabil dari baseline.
 3. Protokol pelatihan penulis tidak stabil: early stopping dapat menghentikan pelatihan saat val_loss masih bergejolak, dan augmentasi yang lebih kuat memperparah hal ini.
 4. Evaluasi 3 seed mengubah kesimpulan: dari seed 42 saja, E2b tampak menaikkan recall dan mengurangi overfitting.
-5. Model rapuh terhadap transformasi geometrik kecil saat uji, sehingga TTA geometrik memperburuk hasil.
+5. Model mudah salah ketika citra uji sedikit diputar, digeser, atau di-zoom, sehingga TTA dengan augmentasi tersebut menurunkan hasil.
 
 ## 8. Keterbatasan
 
 - Validasi memakai test set (mengikuti kode penulis), sehingga pemilihan epoch dan penurunan learning rate ikut dipengaruhi test set.
 - Hanya tiga seed; estimasi simpangan baku masih kasar. E2a tidak dievaluasi dengan 3 seed.
 - Pelatihan di GPU tidak sepenuhnya deterministik, sehingga seed yang sama dapat memberi hasil berbeda. Hasil E2a yang dilaporkan adalah run kedua.
-- Penyebab ketidakstabilan dan kerapuhan geometrik belum diuji; penjelasan di atas masih dugaan.
+- Penyebab pelatihan yang tidak stabil dan penyebab model mudah salah pada citra yang diputar atau digeser belum diuji; penjelasan di atas masih dugaan.
 
 **Usulan lanjutan (tidak dikerjakan):**
 
