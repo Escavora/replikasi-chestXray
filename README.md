@@ -9,7 +9,7 @@ Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut
 | No  | Nama  | NIM   | Bagian |
 | --- | ----- | ----- | ------ |
 | 1   | (isi) | (isi) | E1     |
-| 2   | (isi) | (isi) | E2     |
+| 2   | Mohd.Musyaffa Alief Athallah | 123140184 | E2     |
 | 3   | Elfa Noviana Sari | 123140066 | E3     |
 | 4   | (isi) | (isi) | E4     |
 | 5   | (isi) | (isi) | E5     |
@@ -93,7 +93,7 @@ Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota mengusulkan dan me
 | ID  | Kategori | Yang dilakukan baseline | Perubahan kami | Alasan / hipotesis | PIC   | Hasil |
 | --- | -------- | ----------------------- | -------------- | ------------------ | ----- | ----- |
 | E1  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
-| E2  | Augmentasi data | Augmentasi hanya zoom 0,1, tanpa flip | Tambah rotasi, geser, dan kecerahan; dua tingkat: E2a ringan (5°, 0,05, ±5%) dan E2b sedang (10°, 0,1, ±10%) | Baseline overfitting (val loss 0,31 → 0,70); diharapkan overfitting berkurang dan precision/accuracy naik | Alief | Seed 42, E2b: acc 93,59% (−0,96), F1 95,04% (−0,62), setara baseline. Rata-rata 3 seed: acc 88,84 ± 7,42% vs baseline 92,74 ± 1,93%, F1 90,27 ± 7,51% vs 94,37 ± 1,32%; tidak lebih baik dan kurang stabil karena early stopping menghentikan pelatihan terlalu dini. Detail: [E2](eksperimen/E2/README.md) |
+| E2  | Augmentasi data | Augmentasi hanya zoom 0,1, tanpa flip | Tambah rotasi, geser, dan kecerahan; dua tingkat: E2a ringan (5°, 0,05, ±5%) dan E2b sedang (10°, 0,1, ±10%) | Baseline overfitting (val loss 0,31 → 0,70); diharapkan overfitting berkurang dan precision/accuracy naik | Mohd.Musyaffa Alief Athallah | Seed 42, E2b: acc 93,59% (−0,96), F1 95,04% (−0,62), setara baseline. Rata-rata 3 seed: acc 88,84 ± 7,42% vs baseline 92,74 ± 1,93%, F1 90,27 ± 7,51% vs 94,37 ± 1,32%; tidak lebih baik dan kurang stabil karena early stopping menghentikan pelatihan terlalu dini. Detail: [E2](eksperimen/E2/README.md) |
 | E3  | Arsitektur | Fitur MobileNetV2 langsung masuk head (GAP → Dense) | Blok Squeeze-and-Excitation (rasio 16) di antara MobileNetV2 dan head; dievaluasi dengan 3 seed (42, 43, 44) + ensemble | Channel attention memperkuat channel fitur yang relevan; Fırat & Üzen (2024) melaporkan kenaikan akurasi 1,03 poin. Diharapkan accuracy dan F1 naik | Elfa Noviana Sari | Ensemble: acc 94,71%, F1 95,84% (+0,16 / +0,18 vs baseline, belum signifikan). [Rincian](eksperimen/E3/README.md) |
 | E4  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
 | E5  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
