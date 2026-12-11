@@ -93,7 +93,7 @@ Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota mengusulkan dan me
 | ID  | Kategori | Yang dilakukan baseline | Perubahan kami | Alasan / hipotesis | PIC   | Hasil |
 | --- | -------- | ----------------------- | -------------- | ------------------ | ----- | ----- |
 | E1  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
-| E2  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
+| E2  | Augmentasi data | Augmentasi hanya zoom 0,1, tanpa flip | Tambah rotasi, geser, dan kecerahan; dua tingkat: E2a ringan (5°, 0,05, ±5%) dan E2b sedang (10°, 0,1, ±10%) | Baseline overfitting (val loss 0,31 → 0,70); diharapkan overfitting berkurang dan precision/accuracy naik | Alief | Seed 42, E2b: acc 93,59% (−0,96), F1 95,04% (−0,62), setara baseline. Rata-rata 3 seed: acc 88,84 ± 7,42% vs baseline 92,74 ± 1,93%, F1 90,27 ± 7,51% vs 94,37 ± 1,32%; tidak lebih baik dan kurang stabil karena early stopping menghentikan pelatihan terlalu dini. Detail: [E2](eksperimen/E2/README.md) |
 | E3  | Arsitektur | Fitur MobileNetV2 langsung masuk head (GAP → Dense) | Blok Squeeze-and-Excitation (rasio 16) di antara MobileNetV2 dan head; dievaluasi dengan 3 seed (42, 43, 44) + ensemble | Channel attention memperkuat channel fitur yang relevan; Fırat & Üzen (2024) melaporkan kenaikan akurasi 1,03 poin. Diharapkan accuracy dan F1 naik | Elfa Noviana Sari | Ensemble: acc 94,71%, F1 95,84% (+0,16 / +0,18 vs baseline, belum signifikan). [Rincian](eksperimen/E3/README.md) |
 | E4  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
 | E5  | (isi)    | (isi)                   | (isi)          | (isi)              | (isi) | (isi) |
@@ -115,7 +115,7 @@ Semua angka pada test set (624 citra), seed 42, satu kali pelatihan, kecuali E3 
 | Paper (Tabel 1)                   |   91,03% |    88,13% | 98,97% | 93,24% | target                                |
 | Baseline (epoch terbaik 2 dari 5) |   94,55% |    95,18% | 96,15% | 95,66% | Tercapai (accuracy 103,9%, F1 102,6%) |
 | E1 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
-| E2 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
+| E2 — augmentasi sedang (E2b)      |   93,59% |    92,07% | 98,21% | 95,04% | Tercapai (accuracy 102,8%, F1 101,9%) |
 | E3 — Blok SE, ensemble 3 seed     |   94,71% |    94,29% | 97,44% | 95,84% | Tercapai (accuracy 104,0%, F1 102,8%) |
 | E3 — Blok SE, rata-rata 3 seed    |   92,47% |    92,35% | 96,41% | 94,19% | Tercapai (accuracy 101,6%, F1 101,0%) |
 | E4 — (isi)                        |    (isi) |     (isi) |  (isi) |  (isi) | (isi)                                 |
