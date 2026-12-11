@@ -1,95 +1,106 @@
 # Replikasi Klasifikasi Pneumonia pada Chest X-ray
 
-Tugas Besar Pembelajaran Mendalam (IF25-40401), Teknik Informatika, Institut Teknologi Sumatera.
+Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut Teknologi Sumatera.
 
-Reimplementasi dengan Keras untuk studi kasus chest X-ray dari paper:
+## Kelompok
+
+| No | Nama | NIM | Bagian |
+|----|------|-----|--------|
+| 1 | (isi) | (isi) | E1 |
+| 2 | (isi) | (isi) | E2 |
+| 3 | (isi) | (isi) | E3 |
+| 4 | (isi) | (isi) | E4 |
+| 5 | (isi) | (isi) | E5 |
+
+## Paper yang direproduksi
 
 > Ihongbe, I. E., Fouad, S., Mahmoud, T. F., Rajasekaran, A., & Bhatia, B. (2024). Evaluating Explainable Artificial Intelligence (XAI) techniques in chest radiology imaging through a human-centered Lens. _PLoS ONE_, 19(10), e0308758. <https://doi.org/10.1371/journal.pone.0308758>
 
-**Status:** kerangka proyek. Kode pelatihan dan evaluasi belum diimplementasikan.
+- Kode penulis: [S1 File](https://journals.plos.org/plosone/article/file?type=supplementary&id=10.1371/journal.pone.0308758.s001)
+- Yang direproduksi: studi kasus 1, deteksi pneumonia dari chest X-ray dengan **MobileNetV2** (2 kelas: normal, pneumonia)
+- Angka target (Tabel 1): accuracy **91,03%**, precision 88,13%, recall 98,97%, F1 **93,24%**
+- Ambang "Tercapai" (≥ 95% dari angka paper): accuracy ≥ 86,48%, F1 ≥ 88,58%
+- Bagian XAI (Grad-CAM, LIME) dan user study tidak dikerjakan, sesuai arahan dosen
 
-## Target
-
-Angka paper pada test set (Tabel 1, baris "MobileNet V2"):
-
-| Metrik    | Paper  | Hasil kami |
-| --------- | ------ | ---------- |
-| Accuracy  | 91,03% | belum ada  |
-| Precision | 88,13% | belum ada  |
-| Recall    | 98,97% | belum ada  |
-| F1-score  | 93,24% | belum ada  |
-
-Catatan dari kode penulis (lampiran S1 paper):
-
-- Model yang menghasilkan angka di atas adalah **MobileNetV1**, bukan V2.
-- Test set juga dipakai sebagai data validasi, sehingga angka tersebut kemungkinan optimistis.
-
-Rinciannya ada di [PAPER_TO_CODE.md](PAPER_TO_CODE.md).
+Pemetaan bagian paper ke kode, beserta semua perbedaannya: [PAPER_TO_CODE.md](PAPER_TO_CODE.md).
 
 ## Dataset
 
-Kermany, D., Zhang, K., & Goldbaum, M. (2018). _Labeled Optical Coherence Tomography (OCT) and Chest X-Ray Images for Classification_. Mendeley Data. <https://data.mendeley.com/datasets/rscbjbr9sj/2>. Lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Deskripsi [versi 3](https://data.mendeley.com/datasets/rscbjbr9sj/3) menyatakan citra disediakan hanya untuk riset.
+Kermany, D., Zhang, K., & Goldbaum, M. (2018). _Labeled Optical Coherence Tomography (OCT) and Chest X-Ray Images for Classification_. Mendeley Data. <https://data.mendeley.com/datasets/rscbjbr9sj/2>. Lisensi [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Dataset (sekitar 1,2 GB) tidak disertakan di repository. Unduh dari Mendeley Data di atas, atau dari salinan Kaggle yang dirujuk paper: <https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia>
+Notebook mengunduh salinan Kaggle yang dirujuk paper: <https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia> (sekitar 2,3 GB, tidak disimpan di repository).
 
-### Susunan folder
+| Folder   | NORMAL | PNEUMONIA | Dipakai sebagai |
+| -------- | -----: | --------: | --------------- |
+| `train/` |  1.341 |     3.875 | data latih |
+| `val/`   |      8 |         8 | tidak dipakai |
+| `test/`  |    234 |       390 | data validasi dan uji |
+
+## Struktur repository
 
 ```
-data/ChestXRay2017/chest_xray/
-├── train/
-│   ├── NORMAL/       1.349 citra
-│   └── PNEUMONIA/    3.883 citra
-└── test/
-    ├── NORMAL/         234 citra
-    └── PNEUMONIA/      390 citra
+replikasi-chestXray/
+├── README.md                          # dokumen ini
+├── PAPER_TO_CODE.md                   # peta bagian paper -> kode dan perbedaannya
+├── CHANGELOG.md
+├── paper/                             # paper rujukan
+├── notebooks/
+│   ├── baseline_mobilenetv2.ipynb     # baseline reproduksi paper
+└── results/
+    ├── baseline_mobilenetv2/          # metrik, riwayat latih, dan gambar baseline
 ```
 
-Tidak ada folder validasi; data validasi dipisahkan dari `train/`. Total 5.856 citra, sedangkan paper menyebut 5.863.
+## Baseline
 
-Salinan Kaggle berbeda susunannya: ada folder `val/` terpisah, dan `train/` berisi 5.216 citra.
+[notebooks/baseline_mobilenetv2.ipynb](notebooks/baseline_mobilenetv2.ipynb) mengikuti kode penulis: Keras 2 (`tf_keras`), MobileNetV2 berbobot ImageNet, 53 layer pertama dibekukan, head GAP → Dropout 0,5 → Dense 256 (L2) → Dropout 0,5 → Dense 2, input 224 × 224, augmentasi zoom 0,1, Adam (learning rate 0,001, decay 0,0001), batch 32, `ReduceLROnPlateau`, early stopping, maksimal 20 epoch. Seperti kode penulis, test set juga dipakai sebagai data validasi.
 
-### Anggota kelompok (local device)
+Menjalankan:
 
-Ambil `ChestXRay2017.zip` dari Google Drive kelompok, supaya semua memakai isi yang sama. Ekstrak ke `data/ChestXRay2017/` sehingga terbentuk susunan di atas.
+1. Buka notebook di Google Colab (File → Open notebook → GitHub).
+2. Pilih **Runtime → Change runtime type → T4 GPU**.
+3. Isi kredensial Kaggle: upload `kaggle.json`, atau tambahkan `KAGGLE_USERNAME` dan `KAGGLE_KEY` di menu Secrets.
+4. **Runtime → Run all** (sekitar 15 menit).
 
-### Colab dan Kaggle
+Sel terakhir menyimpan hasil ke `MyDrive/hasil/baseline_mobilenetv2/`: model, `history.csv`, `metrics.json`, `kurva_latih.png`, `confusion_matrix.png`, dan `roc.png`.
 
-Semua notebook di `notebooks/` menyiapkan dataset secara otomatis; sel ini dilewati jika dataset sudah ada.
+## Eksperimen tambahan
 
-- **Colab:** letakkan `ChestXRay2017.zip` di `MyDrive/`, lalu izinkan akses Drive saat diminta. ZIP harus berisi folder `chest_xray/`.
-- **Kaggle:** tambahkan dataset Kaggle di atas lewat **Add Input**, dan aktifkan **Internet** agar repository bisa di-clone.
+Tujuan: mencoba meningkatkan kinerja baseline. Setiap anggota memegang satu eksperimen dan mengisi kolom `(isi)`.
 
-## Menjalankan
+### Aturan bersama
 
-```bash
-pip install -r requirements.txt
+- Mulai dari salinan `baseline_mobilenetv2.ipynb`, simpan di `notebooks/experiments/E<n>/`.
+- Ubah **satu hal saja**; bagian lain, termasuk seed 42 dan pembagian data, tetap sama dengan baseline.
+- Ganti `DRIVE_DIR` di sel terakhir menjadi `.../hasil/E<n>_<nama-singkat>` agar tidak menimpa hasil baseline.
+- Bandingkan dengan **baseline**, bukan dengan angka paper.
+- Satu citra uji bernilai 0,16 poin (624 citra). Selisih di bawah 1 poin (±6 citra) pada satu seed belum boleh disebut perbaikan.
+- Hasil yang tidak naik tetap dilaporkan, beserta dugaan penyebabnya.
 
-# baseline: seperti kode penulis, lalu dengan validasi dari data latih
-python src/train.py --name baseline_author --val-mode author
-python src/train.py --name baseline_split
+### Daftar eksperimen
 
-# eksperimen tambahan
-python src/train.py --name e1_class_weight --class-weight
-python src/train.py --name e2_augment --augment rich
-python src/train.py --name e3_mobilenetv2 --arch mobilenet_v2
+| ID | Kategori | Yang dilakukan baseline | Perubahan kami | Alasan / hipotesis | PIC | Hasil |
+|----|----------|-------------------------|----------------|--------------------|-----|-------|
+| E1 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E2 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E3 | (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
 
-# evaluasi tiap run, lalu ringkasan
-python src/evaluate.py --name baseline_split
-python src/summary.py
-```
+Catatan untuk pengisi:
 
-Untuk Colab atau Kaggle, gunakan notebook di [notebooks/](notebooks/): `main.ipynb` untuk baseline, satu notebook per eksperimen, dan `xai.ipynb` untuk Grad-CAM.
+- **Yang dilakukan baseline:** tulis pengaturan baseline yang akan diubah, misalnya "augmentasi hanya zoom 0,1".
+- **Perubahan kami:** tulis tepatnya apa yang diganti dan nilai parameternya.
+- **Alasan / hipotesis:** tulis masalah di baseline yang ingin diperbaiki dan metrik yang diharapkan naik.
+- **Hasil:** isi accuracy, precision, recall, dan F1, lalu selisihnya terhadap baseline.
+- Rincian (konfigurasi, tabel, kurva, analisis, keterbatasan) ditulis di `results/experiments/E<n>/README.md`.
 
-## Struktur
+## Hasil
 
-| Lokasi             | Isi                                         |
-| ------------------ | ------------------------------------------- |
-| `src/data.py`      | Pembagian data, pra-pemrosesan, augmentasi  |
-| `src/model.py`     | Definisi model                              |
-| `src/train.py`     | Pelatihan dan validasi                      |
-| `src/evaluate.py`  | Evaluasi pada test set                      |
-| `src/xai.py`       | Grad-CAM                                    |
-| `src/summary.py`   | Ringkasan run dan perbandingan dengan paper |
-| `notebooks/`       | Menjalankan kode di Colab atau Kaggle       |
-| `results/`         | Metrik dan figur                            |
-| `PAPER_TO_CODE.md` | Peta bagian paper ke kode                   |
+Semua angka pada test set (624 citra), seed 42, satu kali pelatihan.
+
+| Model | Accuracy | Precision | Recall | F1 | Status vs paper |
+|-------|---------:|----------:|-------:|---:|-----------------|
+| Paper (Tabel 1) | 91,03% | 88,13% | 98,97% | 93,24% | target |
+| Baseline (epoch terbaik 2 dari 5) | 94,55% | 95,18% | 96,15% | 95,66% | Tercapai (accuracy 103,9%, F1 102,6%) |
+| E1 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E2 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+| E3 — (isi) | (isi) | (isi) | (isi) | (isi) | (isi) |
+
