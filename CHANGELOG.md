@@ -6,6 +6,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `2026-12-12 00:53 WIB` — E2 figure comparing validation loss and accuracy of the baseline and E2b over three seeds, marking the weights kept by early stopping (0fea126, @Escavora)
 - `2026-12-12 00:41 WIB` — E2 results for both augmentation strengths (seed 42) and for E2b and the baseline with seeds 43 and 44, including metrics, training curves, and TTA diagnosis (8deb1d5, @Escavora)
 - `2026-12-12 00:41 WIB` — E2 notebook with stronger augmentation (rotation, shift, brightness) in two strengths, a seed option for 3-seed evaluation, augmentation previews, and test-time augmentation with a per-transform diagnosis (b709bf8, @Escavora)
 - `2026-12-11 22:06 WIB` — E3 experiment: Squeeze-and-Excitation (SE) block between MobileNetV2 and the head, trained with 3 seeds (42, 43, 44) plus a probability-averaging ensemble; ensemble reaches 94.71% accuracy and 95.84% F1 on the test set. Notebook, README write-up, and results (metrics JSON, per-seed history, predictions, classification report, curves, confusion matrix) in `eksperimen/E3/` (a01e27d, @Elfanovianaa)
