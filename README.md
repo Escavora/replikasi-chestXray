@@ -1,3 +1,5 @@
+<div align="center">
+
 # Replikasi Klasifikasi Pneumonia pada Chest X-ray
 
 Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut Teknologi Sumatera.
@@ -11,6 +13,8 @@ Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut
 | 3 | (isi) | (isi) | E3 |
 | 4 | (isi) | (isi) | E4 |
 | 5 | (isi) | (isi) | E5 |
+
+</div>
 
 ## Paper yang direproduksi
 
