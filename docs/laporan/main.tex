@@ -1,0 +1,160 @@
+% =====================================================================
+% Laporan Tugas Besar — Pembelajaran Mendalam (IF25-40401)
+% Teknik Informatika, Institut Teknologi Sumatera
+% Replikasi Klasifikasi Pneumonia pada Chest X-ray (Ihongbe dkk., 2024)
+%
+% Format IEEE conference dua kolom. Batas halaman: [sesuai arahan dosen].
+% Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+%          (atau: latexmk -pdf main.tex). Bisa juga diunggah ke Overleaf.
+%
+% Teks bertanda [ ... ] adalah petunjuk: HAPUS dan ganti dengan isi kalian.
+% Gambar disimpan di folder gambar/.
+% =====================================================================
+\documentclass[conference,a4paper]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[indonesian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{flafter} % gambar/tabel tidak muncul sebelum posisinya di kode
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{gambar/}}
+
+% Penanda petunjuk (hapus pemakaiannya di versi akhir)
+\newcommand{\petunjuk}[1]{\textcolor{gray}{[#1]}}
+
+\begin{document}
+
+\title{Replikasi Klasifikasi Pneumonia pada Citra Chest X-ray dengan MobileNetV2 dan Studi Modifikasinya}
+
+% Semua anggota satu institusi, jadi cukup satu blok afiliasi.
+% Angka superskrip menghubungkan nama dengan email.
+\author{
+\IEEEauthorblockN{Nama Anggota 1\textsuperscript{1},
+Mohd.\ Musyaffa Alief Athallah\textsuperscript{2},
+Elfa Noviana Sari\textsuperscript{3},
+Nama Anggota 4\textsuperscript{4},
+Nama Anggota 5\textsuperscript{5}}
+\IEEEauthorblockA{Program Studi Teknik Informatika, Institut Teknologi Sumatera\\
+Jl.\ Terusan Ryacudu, Way Huwi, Jati Agung, Lampung Selatan 35365 INDONESIA\\
+\textsuperscript{1}email1@student.itera.ac.id,
+\textsuperscript{2}email2@student.itera.ac.id,
+\textsuperscript{3}elfa.123140066@student.itera.ac.id\\
+\textsuperscript{4}email4@student.itera.ac.id,
+\textsuperscript{5}email5@student.itera.ac.id}
+}
+
+\maketitle
+
+\begin{abstract}
+\petunjuk{150--200 kata. Tuliskan: masalah (deteksi pneumonia dari chest X-ray), paper yang direproduksi \cite{ihongbe2024xai}, data, apa yang dilakukan (reproduksi baseline MobileNetV2 dan lima eksperimen modifikasi E1--E5), temuan utama dengan angka (accuracy dan F1 baseline terhadap target paper, eksperimen terbaik), dan satu kalimat kesimpulan.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+pneumonia, chest X-ray, MobileNetV2, \textit{transfer learning}, reproduksi
+\end{IEEEkeywords}
+
+% ---------------------------------------------------------------------
+\section{Pendahuluan}
+\petunjuk{Mengapa deteksi pneumonia otomatis dari chest X-ray penting? Mengapa reproduksi hasil paper penting? Perkenalkan paper Ihongbe dkk.\ \cite{ihongbe2024xai} dan cakupan yang direproduksi (studi kasus 1, MobileNetV2 \cite{sandler2018mobilenetv2}, tanpa XAI dan user study). Tutup dengan daftar kontribusi laporan ini (2--3 butir).}
+
+% ---------------------------------------------------------------------
+\section{Data dan Metode}
+
+\subsection{Dataset}
+\petunjuk{Dataset chest X-ray Kermany dkk.\ \cite{kermany2018data, kermany2018cell}, salinan Kaggle yang dirujuk paper. Jumlah citra per kelas, sumber citra, dan ketidakseimbangan kelas.}
+
+\subsection{Pembagian Data dan Praproses}
+\petunjuk{Pembagian data: folder \texttt{train/} (1.341 normal / 3.875 pneumonia) sebagai data latih, folder \texttt{val/} (16 citra) tidak dipakai, dan folder \texttt{test/} (234 / 390) dipakai sebagai validasi sekaligus uji, mengikuti kode penulis. Praproses: ukuran input $224 \times 224$, normalisasi, augmentasi (bila ada) sesuai kode penulis.}
+
+\subsection{Model dan Konfigurasi Baseline}
+\petunjuk{MobileNetV2 pralatih ImageNet \cite{deng2009imagenet} dengan head dari kode penulis. Sajikan konfigurasi baseline dalam Tabel~\ref{tab:baseline} dan sebutkan perbedaan dengan paper (rujuk PAPER\_TO\_CODE.md di repository).}
+
+\begin{table}[t]
+  \centering
+  \caption{Konfigurasi baseline}
+  \label{tab:baseline}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    Hyperparameter & Nilai \\
+    \midrule
+    Backbone & \petunjuk{...} \\
+    Layer beku & \petunjuk{...} \\
+    Head & \petunjuk{...} \\
+    Ukuran input & \petunjuk{...} \\
+    Optimizer, \textit{learning rate} & \petunjuk{...} \\
+    \textit{Batch size} & \petunjuk{...} \\
+    Epoch maks., \textit{early stopping} & \petunjuk{...} \\
+    Scheduler & \petunjuk{...} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Eksperimen Modifikasi}
+\petunjuk{Setiap anggota mengubah satu hal dari baseline (E1--E5). Untuk tiap eksperimen: apa yang diubah, rujukannya, dan hipotesis awal. Contoh E3: blok Squeeze-and-Excitation \cite{hu2018se} mengikuti Fırat dan Üzen \cite{firat2024msenet}, dievaluasi dengan 3 seed dan ensemble \cite{lakshminarayanan2017ensemble}.}
+
+\subsection{Protokol Evaluasi}
+\petunjuk{Metrik: accuracy, precision, recall, F1, AUC pada test set (624 citra). Ambang ``tercapai'' ($\geq 95\,\%$ dari angka paper). Jumlah seed, perangkat (GPU Colab/Kaggle), dan total waktu training.}
+
+% ---------------------------------------------------------------------
+\section{Hasil}
+
+\subsection{Reproduksi Baseline}
+\petunjuk{Hasil baseline dibandingkan dengan Tabel~1 paper. Gunakan Tabel~\ref{tab:hasil} dan kurva latih / confusion matrix dari folder \texttt{baseline/hasil/}.}
+
+\begin{table}[t]
+  \centering
+  \caption{Hasil pada test set. Angka di bawah hanya contoh format.}
+  \label{tab:hasil}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    Model & Acc.\ (\%) & Prec.\ (\%) & Rec.\ (\%) & F1 (\%) \\
+    \midrule
+    Paper \cite{ihongbe2024xai} & 00,00 & 00,00 & 00,00 & 00,00 \\
+    Baseline & 00,00 & 00,00 & 00,00 & 00,00 \\
+    E1 & 00,00 & 00,00 & 00,00 & 00,00 \\
+    E2 & 00,00 & 00,00 & 00,00 & 00,00 \\
+    E3 & 00,00 & 00,00 & 00,00 & 00,00 \\
+    E4 & 00,00 & 00,00 & 00,00 & 00,00 \\
+    E5 & 00,00 & 00,00 & 00,00 & 00,00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Hasil Eksperimen E1--E5}
+\petunjuk{Satu paragraf per eksperimen: hasil dibanding baseline dan apakah hipotesis terbukti. Gunakan grafik dari folder \texttt{eksperimen/E*/hasil/} (boleh digabung agar hemat tempat). Setiap gambar dan tabel harus dirujuk dan dibahas di teks.}
+
+\subsection{Eksperimen Terbaik}
+\petunjuk{Eksperimen dengan F1 tertinggi dibandingkan dengan baseline dan paper (capaian dalam persen). Apakah selisihnya lebih besar daripada variasi antar-seed? (1 citra uji = 0,16 poin.) Perhatikan bahwa jumlah run tiap eksperimen bisa berbeda (1 run vs 3 seed). Bila tidak ada yang unggul secara jelas, tulis demikian.}
+
+% ---------------------------------------------------------------------
+\section{Pembahasan}
+\petunjuk{Bagian terpenting. Jangan hanya mengulang angka: jelaskan \emph{mengapa}. Apakah baseline berhasil direproduksi dan apa penyebab selisihnya? Modifikasi mana yang berpengaruh dan mana yang tidak? Apakah selisih antar-eksperimen lebih besar daripada variasi antar-seed? Keterbatasan (test set dipakai juga sebagai validasi, satu dataset, jumlah run).}
+
+% ---------------------------------------------------------------------
+\section{Kesimpulan}
+\petunjuk{3--5 kalimat yang menjawab tujuan studi, dengan angka.}
+
+% ---------------------------------------------------------------------
+\section*{Kontribusi Anggota}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+  Nama Anggota 1 & \petunjuk{E1, ...} \\
+  Mohd.\ Musyaffa A.\ A. & \petunjuk{E2, ...} \\
+  Elfa Noviana Sari & \petunjuk{E3, ...} \\
+  Nama Anggota 4 & \petunjuk{E4, ...} \\
+  Nama Anggota 5 & \petunjuk{E5, ...} \\
+\end{tabular}
+
+\section*{Kode dan Data}
+Kode, notebook beserta output, dan seluruh hasil run tersedia di \url{https://github.com/Escavora/replikasi-chestXray}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
