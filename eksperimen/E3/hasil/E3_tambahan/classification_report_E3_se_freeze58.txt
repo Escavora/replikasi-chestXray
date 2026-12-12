@@ -1,0 +1,10 @@
+[epoch terbaik 7] test acc 93.75% | F1 95.13%
+
+              precision    recall  f1-score   support
+
+      NORMAL     0.9577    0.8718    0.9128       234
+   PNEUMONIA     0.9270    0.9769    0.9513       390
+
+    accuracy                         0.9375       624
+   macro avg     0.9424    0.9244    0.9320       624
+weighted avg     0.9385    0.9375    0.9369       624

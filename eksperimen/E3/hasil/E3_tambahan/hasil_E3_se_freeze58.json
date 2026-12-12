@@ -1,0 +1,88 @@
+{
+  "experiment": "E3_se_freeze58",
+  "waktu": "2026-12-12T03:35:19",
+  "seed": 42,
+  "perubahan_dari_baseline": {
+    "se_block": true,
+    "se_ratio": 16,
+    "letak": "antara MobileNetV2 dan head",
+    "layer_dibekukan": 92,
+    "layer_dibekukan_E3": 53
+  },
+  "data": {
+    "n_train": 5216,
+    "n_val": 624,
+    "n_val_dipakai": 608,
+    "n_test": 624,
+    "sumber_val": "chest_xray/test (mengikuti kode penulis)"
+  },
+  "model": {
+    "backbone": "MobileNetV2 (ImageNet)",
+    "jumlah_layer": 164,
+    "layer_dibekukan": 92,
+    "params_total": 2792594,
+    "params_dilatih": 2493778
+  },
+  "pelatihan": {
+    "optimizer": "Adam (legacy), beta_1 0.9, beta_2 0.999, decay 1e-4",
+    "loss": "categorical_crossentropy (+ L2 pada Dense 256)",
+    "lr_awal": 0.0010000000474974513,
+    "lr_akhir": 1.6000002460714313e-06,
+    "batch_size": 32,
+    "epoch_maks": 20,
+    "epoch_dijalankan": 10,
+    "epoch_terbaik": 7,
+    "val_loss_terbaik": 0.3102118670940399,
+    "val_accuracy_terbaik": 0.9358552694320679,
+    "akurasi_latih_terakhir": 0.9959739446640015,
+    "detik_per_epoch_rata2": 134.3,
+    "total_menit": 22.4
+  },
+  "hasil_test": {
+    "accuracy": 0.9375,
+    "precision": 0.927007299270073,
+    "recall": 0.9769230769230769,
+    "f1": 0.951310861423221,
+    "auc_label": 0.9243589743589744,
+    "auc_prob": 0.9810760464606618,
+    "tn": 204,
+    "fp": 30,
+    "fn": 9,
+    "tp": 381
+  },
+  "per_kelas": {
+    "NORMAL": {
+      "precision": 0.9577,
+      "recall": 0.8718,
+      "f1-score": 0.9128,
+      "support": 234.0
+    },
+    "PNEUMONIA": {
+      "precision": 0.927,
+      "recall": 0.9769,
+      "f1-score": 0.9513,
+      "support": 390.0
+    }
+  },
+  "selisih_vs_baseline_poin": {
+    "accuracy": -0.8,
+    "precision": -2.48,
+    "recall": 1.54,
+    "f1": -0.53,
+    "auc_label": -1.58,
+    "auc_prob": -0.59
+  },
+  "capaian_vs_paper_persen": {
+    "accuracy": 102.99,
+    "precision": 105.19,
+    "recall": 98.71,
+    "f1": 102.03
+  },
+  "status": "TERCAPAI",
+  "lingkungan": {
+    "tensorflow": "2.21.0",
+    "gpu": [
+      "/physical_device:GPU:0"
+    ]
+  }
+}
