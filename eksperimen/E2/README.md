@@ -113,18 +113,12 @@ E2b dipilih sebagai varian terbaik pada seed 42: F1 dan recall lebih tinggi dari
 
 ### 4.2 Metrik per kelas (E2b seed 42)
 
-<div align="center">
-
 | Kelas     | Precision | Recall |     F1 | Jumlah |
 | --------- | --------: | -----: | -----: | -----: |
 | NORMAL    |    96,63% | 85,90% | 90,95% |    234 |
 | PNEUMONIA |    92,07% | 98,21% | 95,04% |    390 |
 
-</div>
-
 ### 4.3 Test-Time Augmentation
-
-<div align="center">
 
 | Model                 | Accuracy | Precision | Recall |     F1 | FP / FN |
 | --------------------- | -------: | --------: | -----: | -----: | ------: |
@@ -133,11 +127,7 @@ E2b dipilih sebagai varian terbaik pada seed 42: F1 dan recall lebih tinggi dari
 | E2b seed 42 tanpa TTA |   93,59% |    92,07% | 98,21% | 95,04% |  33 / 7 |
 | E2b seed 42 + TTA     |   85,26% |    80,91% |   100% | 89,45% |  92 / 0 |
 
-</div>
-
 Diagnosis TTA: jumlah FP saat citra uji diaugmentasi satu kali per jenis augmentasi.
-
-<div align="center">
 
 | Model            | Kontrol | Kecerahan | Rotasi 5° | Geser 0,05 | Zoom 0,1 |
 | ---------------- | ------: | --------: | --------: | ---------: | -------: |
@@ -146,8 +136,6 @@ Diagnosis TTA: jumlah FP saat citra uji diaugmentasi satu kali per jenis augment
 | E2b seed 42      |      33 |        33 |        87 |         90 |      107 |
 | E2b seed 43      |       6 |         6 |        25 |         32 |       32 |
 | E2b seed 44      |      27 |        28 |        56 |         59 |       58 |
-
-</div>
 
 ### 4.4 Kurva pelatihan dan contoh augmentasi
 
@@ -173,16 +161,12 @@ Baseline seed 42 ternyata seed terbaik dari tiga seed baseline (94,55% vs rata-r
 
 ### 5.2 Ketidakstabilan protokol pelatihan
 
-<div align="center">
-
 | Run              | val_loss per epoch                                   | Akibat                                                   |
 | ---------------- | ---------------------------------------------------- | -------------------------------------------------------- |
 | E2b seed 42      | 2,40 → 1,56 → 1,60 → **2,59** → 1,14 → … → **0,244** | lr dipotong, val_loss terus membaik, terbaik di epoch 10 |
 | E2b seed 43      | 2,96 → **1,41** → 5,97 → 4,44 → 2,03                 | berhenti di epoch 5, memakai bobot epoch 2               |
 | E2b seed 44      | **0,75** → 11,34 → 7,86 → 4,47                       | berhenti di epoch 4, memakai bobot epoch 1               |
 | Baseline seed 43 | 2,20 → 4,05 → 1,05 → 0,69 → 0,85 → **0,64** → …      | melonjak, lalu pulih                                     |
-
-</div>
 
 Penyebabnya adalah kombinasi callback dari kode penulis: learning rate awal 0,001 membuat val_loss di epoch-epoch awal naik-turun tajam, `ReduceLROnPlateau` (patience 1) memotong learning rate lima kali lipat, dan `EarlyStopping` (patience 3) menghentikan pelatihan sebelum model pulih. Augmentasi yang lebih kuat membuat fase awal ini lebih bergejolak, sehingga peluang terhenti di bobot yang buruk lebih besar. Baseline juga bergejolak, tetapi lebih ringan.
 
