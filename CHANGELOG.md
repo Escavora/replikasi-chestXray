@@ -6,6 +6,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `2026-12-12 13:46 WIB` — E3 architecture diagram (MobileNetV2 + SE block, 3-seed evaluation and ensemble) in `eksperimen/E3/diagram/`, shown in the E3 README (955668a, @Elfanovianaa)
+- `2026-12-12 13:46 WIB` — E3 variant with the SE block and 92 frozen layers (seed 42, 1 run): notebook `E3_tambahan.ipynb` and results in `eksperimen/E3/hasil/E3_tambahan/`; reaches 93.75% accuracy and 95.13% F1, on par with the main E3 run (58971bd, @Elfanovianaa)
 - `2026-12-12 00:53 WIB` — E2 figure comparing validation loss and accuracy of the baseline and E2b over three seeds, marking the weights kept by early stopping (0fea126, @Escavora)
 - `2026-12-12 00:41 WIB` — E2 results for both augmentation strengths (seed 42) and for E2b and the baseline with seeds 43 and 44, including metrics, training curves, and TTA diagnosis (8deb1d5, @Escavora)
 - `2026-12-12 00:41 WIB` — E2 notebook with stronger augmentation (rotation, shift, brightness) in two strengths, a seed option for 3-seed evaluation, augmentation previews, and test-time augmentation with a per-transform diagnosis (b709bf8, @Escavora)
@@ -17,6 +19,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `2026-12-12 13:46 WIB` — E3 README updated for the new results layout, the architecture diagram, and the freeze-92 results; repeat-run figures corrected (93.43%, range 88.3–94.6%), the label-smoothing row removed, and the Hu et al. citation changed to the CVPR 2018 paper (58971bd, @Elfanovianaa)
+- `2026-12-12 13:46 WIB` — E3 notebook text: decimal separators and citation notes fixed, stale references to `E3_se_block.ipynb` removed (58971bd, @Elfanovianaa)
+- `2026-12-12 13:46 WIB` — E3 3-seed results moved from `eksperimen/E3/hasil/` to `eksperimen/E3/hasil/E3/` (906ab0d, @Elfanovianaa)
 - `2026-12-11 11:18 WIB` — Baseline notebook and its results now live together in `baseline/` (results in `baseline/hasil/`) (d31a834, @Escavora)
 - `2026-12-11 10:59 WIB` — README and PAPER_TO_CODE describe the notebook-based baseline (e084c74, @Elfanovianaa)
 
