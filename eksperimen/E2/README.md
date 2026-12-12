@@ -40,6 +40,10 @@ Variasi yang ditambahkan dipilih agar tetap realistis untuk rontgen dada: posisi
 
 ### 2.1 Perubahan augmentasi
 
+![Alur E2: augmentasi data latih, contoh tiap augmentasi, dan evaluasi 3 seed](diagram/alur_E2.png)
+
+Arsitektur model sama dengan baseline; yang berubah hanya augmentasi data latih. Contoh tiap augmentasi pada (b) dibuat dengan nilai batas E2b, sedangkan gabungan acak diambil dari keluaran notebook. Citra: Kermany dkk. (2018), CC BY 4.0. Sumber diagram: [alur_E2.drawio](diagram/alur_E2.drawio).
+
 | Parameter | Baseline | E2a (ringan) | E2b (sedang) |
 |---|---|---|---|
 | `zoom_range` | 0,1 | 0,1 | 0,1 |
