@@ -6,6 +6,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `2026-12-12 14:13 WIB` — IEEE conference report template in `docs/laporan/` (LaTeX source, bibliography, compiled PDF) adapted for this group: title, five authors with one ITERA affiliation, sections for data, baseline, experiments E1–E5, best experiment, and discussion; content not filled yet (ee6a1ff, @Elfanovianaa)
 - `2026-12-12 13:46 WIB` — E3 architecture diagram (MobileNetV2 + SE block, 3-seed evaluation and ensemble) in `eksperimen/E3/diagram/`, shown in the E3 README (955668a, @Elfanovianaa)
 - `2026-12-12 13:46 WIB` — E3 variant with the SE block and 92 frozen layers (seed 42, 1 run): notebook `E3_tambahan.ipynb` and results in `eksperimen/E3/hasil/E3_tambahan/`; reaches 93.75% accuracy and 95.13% F1, on par with the main E3 run (58971bd, @Elfanovianaa)
 - `2026-12-12 00:53 WIB` — E2 figure comparing validation loss and accuracy of the baseline and E2b over three seeds, marking the weights kept by early stopping (0fea126, @Escavora)
