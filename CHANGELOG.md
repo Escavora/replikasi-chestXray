@@ -6,6 +6,8 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `2026-12-13 17:24 WIB` — Report results in `docs/laporan/`: baseline reproduction (94,55% accuracy, 95,66% F1, 103,9%/102,6% of paper), 3-seed stability, and E3 SE-block + freeze-92 analysis, with figures `baseline_kurva_latih`, `baseline_confusion_matrix`, `e3_kurva_3seed`; results table filled for paper, baseline, E3, and freeze-92; new limitations section stubbed (7f36216, @Elfanovianaa)
+- `2026-12-13 17:24 WIB` — E3 README figures: 3-seed validation curves, freeze-92 training curve, and a side-by-side confusion matrix table comparing the ensemble and freeze-92 variant (59f3ccb, @Elfanovianaa)
 - `2026-12-13 13:45 WIB` — Report sections written in `docs/laporan/`: introduction, dataset, data split and preprocessing, baseline model with filled configuration table, E3 design, and evaluation protocol (seed 42 as the reported result, AUC as a supplementary metric); verified references from 2021 onward added (WHO 2022, Çallı et al. 2021) and an AUC column added to the results table (169c1d6, @Elfanovianaa)
 - `2026-12-12 14:51 WIB` — E2 data flow diagram (training augmentation, an example of each transform, 3-seed evaluation) in `eksperimen/E2/diagram/` with its draw.io source, shown in the E2 README (eb504f2, @Escavora)
 - `2026-12-12 14:13 WIB` — IEEE conference report template in `docs/laporan/` (LaTeX source, bibliography, compiled PDF) adapted for this group: title, five authors with one ITERA affiliation, sections for data, baseline, experiments E1–E5, best experiment, and discussion; content not filled yet (ee6a1ff, @Elfanovianaa)
