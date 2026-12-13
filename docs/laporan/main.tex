@@ -44,7 +44,7 @@ Nama Anggota 5\textsuperscript{5}}
 \IEEEauthorblockA{Program Studi Teknik Informatika, Institut Teknologi Sumatera\\
 Jl.\ Terusan Ryacudu, Way Huwi, Jati Agung, Lampung Selatan 35365 INDONESIA\\
 \textsuperscript{1}email1@student.itera.ac.id,
-\textsuperscript{2}email2@student.itera.ac.id,
+\textsuperscript{2}mohdmusyaffa.123140184@student.itera.ac.id,
 \textsuperscript{3}elfa.123140066@student.itera.ac.id\\
 \textsuperscript{4}email4@student.itera.ac.id,
 \textsuperscript{5}email5@student.itera.ac.id}
@@ -109,7 +109,7 @@ Setiap eksperimen mengubah satu komponen baseline, sementara konfigurasi lainnya
 
 \petunjuk{E1: apa yang diubah, rujukan, dan hipotesis.}
 
-\petunjuk{E2: apa yang diubah, rujukan, dan hipotesis.}
+\textit{E2: Augmentasi Geometrik dan Kecerahan.} Baseline menunjukkan \textit{overfitting}: \textit{validation loss} naik dari 0,31 pada epoch ke-2 menjadi 0,70 pada epoch ke-5, sementara \textit{training accuracy} mencapai 99,5\,\%. Karena augmentasi data umum dipakai untuk mengurangi \textit{overfitting} \cite{shorten2019augmentation}, augmentasi \textit{zoom} pada data latih ditambah dengan rotasi, pergeseran, dan perubahan kecerahan dalam dua tingkat, yaitu E2a ringan ($5^{\circ}$, 0,05, $\pm 5\,\%$) dan E2b sedang ($10^{\circ}$, 0,1, $\pm 10\,\%$). \textit{Horizontal flip} tetap tidak dipakai karena memindahkan posisi jantung. Hipotesisnya, augmentasi yang lebih bervariasi mengurangi \textit{overfitting} dan \textit{false positive}, sehingga accuracy dan precision naik. Varian terbaik pada \textit{seed} 42 kemudian dievaluasi dengan tiga \textit{seed} (42, 43, dan 44) bersama baseline. Sebagai analisis tambahan, diuji pula \textit{test-time augmentation} (TTA), yaitu merata-ratakan probabilitas citra uji asli dan lima salinan yang diaugmentasi ringan (setara E2a).
 
 \textit{E3: Blok Squeeze-and-Excitation.} Eksperimen ini didasarkan pada temuan Fırat dan Üzen yang memperoleh peningkatan akurasi setelah menambahkan blok Squeeze-and-Excitation (SE) pada MobileNetV2 untuk deteksi pneumonia pada dataset yang sama \cite{firat2024msenet}. Blok SE merupakan mekanisme \textit{channel attention} yang mempelajari bobot untuk setiap kanal peta fitur, sehingga kanal yang informatif diperkuat dan kanal yang kurang relevan diredam. Satu blok SE dengan rasio reduksi 16 disisipkan di antara keluaran MobileNetV2 ($7 \times 7 \times 1280$) dan \textit{head}, dengan tambahan 206.160 parameter. Modifikasi ini diharapkan meningkatkan accuracy dan F1 terhadap baseline. Karena hasil satu kali pelatihan tidak stabil, model dilatih dengan tiga \textit{seed} (42, 43, dan 44), kemudian prediksinya digabungkan melalui ensemble berbasis rata-rata probabilitas softmax. Sebagai varian tambahan, model SE juga dilatih satu kali dengan \textit{seed} 42 menggunakan 92 dari 159 lapisan beku. Jumlah ini dipilih agar porsi pembekuannya sama dengan kode penulis, yaitu 53 dari 91 lapisan MobileNetV1 atau sekitar 58\,\%.
 
@@ -149,7 +149,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
 
 \begin{table}[t]
   \centering
-  \caption{Hasil pada test set. Capaian = F1 model $\div$ F1 paper. AUC dihitung dari probabilitas. Baris E1, E2, E4, dan E5 masih berupa placeholder.}
+  \caption{Hasil pada test set. Capaian = F1 model $\div$ F1 paper. AUC dihitung dari probabilitas. Baris E1, E4, dan E5 masih berupa placeholder.}
   \label{tab:hasil}
   \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}lcccccc@{}}
@@ -160,7 +160,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
     Paper \cite{ihongbe2024xai} & 91,03 & 88,13 & 98,97 & 93,24 & -- & -- \\
     Baseline & 94,55 & 95,18 & 96,15 & 95,66 & 98,70 & 102,6 \\
     E1 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
-    E2 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E2 (E2b) & 93,59 & 92,07 & 98,21 & 95,04 & 98,58 & 101,9 \\
     E3 & 94,71 & 94,29 & 97,44 & 95,84 & 98,50 & 102,8 \\
     E3 (92 beku) & 93,75 & 92,70 & 97,69 & 95,13 & 98,11 & 102,0 \\
     E4 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
@@ -169,13 +169,12 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
   \end{tabular}
 \end{table}
 
-\subsection{Hasil Eksperimen E1--E5}
-
-\petunjuk{E1: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
-
-\petunjuk{E2: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
-
-\textit{E3: Blok Squeeze-and-Excitation.} Pada evaluasi tiga \textit{seed} (42, 43, dan 44), model SE memperoleh \textit{accuracy} 88,30\,\%, 94,71\,\%, dan 94,39\,\% (rata-rata $92,47 \pm 3,61\,\%$) serta F1 91,32\,\%, 95,67\,\%, dan 95,59\,\% ($94,19 \pm 2,49\,\%$), berselisih $-0,27$ poin \textit{accuracy} dan $-0,18$ poin F1 terhadap rata-rata tiga \textit{seed} baseline ($92,74 \pm 1,93\,\%$ dan $94,37 \pm 1,32\,\%$), sehingga hipotesis blok SE meningkatkan model tunggal tidak terbukti. Ketidakstabilan dipicu interaksi \texttt{ReduceLROnPlateau} dan \texttt{EarlyStopping} (Gambar~\ref{fig:e3}): pada \textit{seed} 42, lonjakan \textit{validation loss} di epoch ke-2 memotong \textit{learning rate} terlalu dini dan menghentikan pelatihan di epoch ke-4 pada bobot epoch pertama, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5. Penggabungan tiga \textit{seed} melalui ensemble rata-rata probabilitas~\cite{lakshminarayanan2017ensemble} mencapai \textit{accuracy} 94,71\,\% (591/624), \textit{precision} 94,29\,\%, \textit{recall} 97,44\,\%, F1 95,84\,\%, dan AUC 98,50\,\% (Tabel~\ref{tab:hasil}, dengan 211 TN, 23 FP, 10 FN, dan 380 TP) karena kesalahan antar-\textit{seed} saling mengompensasi (\textit{seed} 42 menghasilkan 67 FP, sedangkan \textit{seed} 43 menghasilkan 25 FN), meskipun selisihnya terhadap baseline \textit{seed} 42 hanya $+0,16$ poin \textit{accuracy} (1 citra) dan $+0,18$ poin F1. Pada varian tambahan 92 lapisan beku (\textit{seed} 42), model mencatat \textit{accuracy} 93,75\,\% dan F1 95,13\,\% ($-0,80$ dan $-0,53$ poin dari baseline \textit{seed} 42) dan tetap mengalami \textit{overfitting} (\textit{training accuracy} 99,60\,\%, \textit{validation loss} naik dari 0,31 di epoch ke-7 ke 0,53 di epoch ke-10) karena pembekuan hanya memangkas 7,7\,\% parameter terlatih (2.702.994 ke 2.493.778), sehingga hipotesis tambahan juga tidak terbukti.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{e2_kurva_3seed}
+  \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E2b (augmentasi sedang) pada tiga \textit{seed}: \textit{seed} 43 dan 44 berhenti dini di epoch ke-5 dan ke-4 saat \textit{loss} masih tinggi, sedangkan \textit{seed} 42 berlanjut hingga epoch terbaik ke-10.}
+  \label{fig:e2}
+\end{figure*}
 
 \begin{figure*}[t]
   \centering
@@ -183,6 +182,14 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
   \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E3 (MobileNetV2 + blok SE) pada tiga \textit{seed}: \textit{seed} 42 berhenti dini di epoch ke-4 akibat lonjakan \textit{loss} pada epoch ke-2, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5.}
   \label{fig:e3}
 \end{figure*}
+
+\subsection{Hasil Eksperimen E1--E5}
+
+\petunjuk{E1: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
+
+\textit{E2: Augmentasi Geometrik dan Kecerahan.} Pada \textit{seed} 42, E2b dipilih sebagai varian terbaik karena F1-nya lebih tinggi daripada E2a (95,04\,\% berbanding 94,75\,\%). E2b memperoleh \textit{accuracy} 93,59\,\% (584/624), \textit{precision} 92,07\,\%, \textit{recall} 98,21\,\%, dan F1 95,04\,\% (Tabel~\ref{tab:hasil}), berselisih $-0{,}96$ poin \textit{accuracy} dan $-0{,}62$ poin F1 terhadap baseline. \textit{False negative} turun dari 15 menjadi 7, tetapi \textit{false positive} naik dari 19 menjadi 33. Pada tiga \textit{seed}, E2b memperoleh \textit{accuracy} $88{,}84 \pm 7{,}42\,\%$ dan F1 $90{,}27 \pm 7{,}51\,\%$, lebih rendah dan jauh kurang stabil daripada baseline ($92{,}74 \pm 1{,}93\,\%$ dan $94{,}37 \pm 1{,}32\,\%$), sehingga hipotesis tidak terbukti. Riwayat pelatihan menunjukkan penyebabnya (Gambar~\ref{fig:e2}): pada \textit{seed} 43 dan 44, \textit{validation loss} melonjak di epoch awal sehingga \textit{early stopping} menghentikan pelatihan di epoch ke-5 dan ke-4 dengan bobot epoch ke-2 (\textit{val loss} 1,41) dan ke-1 (0,75), sedangkan \textit{seed} 42 berlanjut hingga epoch terbaik ke-10 (0,24). Augmentasi ini juga tidak mencegah \textit{overfitting} karena \textit{training accuracy} \textit{seed} 42 tetap mencapai 99,6\,\%. TTA justru menurunkan \textit{accuracy} E2b \textit{seed} 42 menjadi 85,26\,\% dengan 92 \textit{false positive}.
+
+\textit{E3: Blok Squeeze-and-Excitation.} Pada evaluasi tiga \textit{seed} (42, 43, dan 44), model SE memperoleh \textit{accuracy} 88,30\,\%, 94,71\,\%, dan 94,39\,\% (rata-rata $92,47 \pm 3,61\,\%$) serta F1 91,32\,\%, 95,67\,\%, dan 95,59\,\% ($94,19 \pm 2,49\,\%$), berselisih $-0,27$ poin \textit{accuracy} dan $-0,18$ poin F1 terhadap rata-rata tiga \textit{seed} baseline ($92,74 \pm 1,93\,\%$ dan $94,37 \pm 1,32\,\%$), sehingga hipotesis blok SE meningkatkan model tunggal tidak terbukti. Ketidakstabilan dipicu interaksi \texttt{ReduceLROnPlateau} dan \texttt{EarlyStopping} (Gambar~\ref{fig:e3}): pada \textit{seed} 42, lonjakan \textit{validation loss} di epoch ke-2 memotong \textit{learning rate} terlalu dini dan menghentikan pelatihan di epoch ke-4 pada bobot epoch pertama, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5. Penggabungan tiga \textit{seed} melalui ensemble rata-rata probabilitas~\cite{lakshminarayanan2017ensemble} mencapai \textit{accuracy} 94,71\,\% (591/624), \textit{precision} 94,29\,\%, \textit{recall} 97,44\,\%, F1 95,84\,\%, dan AUC 98,50\,\% (Tabel~\ref{tab:hasil}, dengan 211 TN, 23 FP, 10 FN, dan 380 TP) karena kesalahan antar-\textit{seed} saling mengompensasi (\textit{seed} 42 menghasilkan 67 FP, sedangkan \textit{seed} 43 menghasilkan 25 FN), meskipun selisihnya terhadap baseline \textit{seed} 42 hanya $+0,16$ poin \textit{accuracy} (1 citra) dan $+0,18$ poin F1. Pada varian tambahan 92 lapisan beku (\textit{seed} 42), model mencatat \textit{accuracy} 93,75\,\% dan F1 95,13\,\% ($-0,80$ dan $-0,53$ poin dari baseline \textit{seed} 42) dan tetap mengalami \textit{overfitting} (\textit{training accuracy} 99,60\,\%, \textit{validation loss} naik dari 0,31 di epoch ke-7 ke 0,53 di epoch ke-10) karena pembekuan hanya memangkas 7,7\,\% parameter terlatih (2.702.994 ke 2.493.778), sehingga hipotesis tambahan juga tidak terbukti.
 
 \petunjuk{E4: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
 
@@ -204,7 +211,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
 \section*{Kontribusi Anggota}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
   Nama Anggota 1 & \petunjuk{E1, ...} \\
-  Mohd.\ Musyaffa A.\ A. & \petunjuk{E2, ...} \\
+  Mohd.\ Musyaffa A.\ A. & E2: augmentasi geometrik dan kecerahan, evaluasi 3 \textit{seed}, TTA \\
   Elfa Noviana Sari & \petunjuk{E3, ...} \\
   Nama Anggota 4 & \petunjuk{E4, ...} \\
   Nama Anggota 5 & \petunjuk{E5, ...} \\
