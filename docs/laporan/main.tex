@@ -3,7 +3,7 @@
 % Teknik Informatika, Institut Teknologi Sumatera
 % Replikasi Klasifikasi Pneumonia pada Chest X-ray (Ihongbe dkk., 2024)
 %
-% Format IEEE conference dua kolom. Batas halaman: [sesuai arahan dosen].
+% Format IEEE conference dua kolom. Batas halaman: 4--6 halaman (sesuai spesifikasi tugas).
 % Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 %          (atau: latexmk -pdf main.tex). Bisa juga diunggah ke Overleaf.
 %
@@ -53,7 +53,7 @@ Jl.\ Terusan Ryacudu, Way Huwi, Jati Agung, Lampung Selatan 35365 INDONESIA\\
 \maketitle
 
 \begin{abstract}
-\petunjuk{150--200 kata. Tuliskan: masalah (deteksi pneumonia dari chest X-ray), paper yang direproduksi \cite{ihongbe2024xai}, data, apa yang dilakukan (reproduksi baseline MobileNetV2 dan lima eksperimen modifikasi E1--E5), temuan utama dengan angka (accuracy dan F1 baseline terhadap target paper, eksperimen terbaik), dan satu kalimat kesimpulan.}
+\petunjuk{150--200 kata. Tuliskan: masalah (deteksi pneumonia dari chest X-ray), paper yang direproduksi (tanpa sitasi, abstrak IEEE tidak memuat referensi), data, apa yang dilakukan (reproduksi baseline MobileNetV2 dan lima eksperimen modifikasi E1--E5), temuan utama dengan angka (accuracy dan F1 baseline terhadap target paper, eksperimen terbaik), dan satu kalimat kesimpulan.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -62,67 +62,89 @@ pneumonia, chest X-ray, MobileNetV2, \textit{transfer learning}, reproduksi
 
 % ---------------------------------------------------------------------
 \section{Pendahuluan}
-\petunjuk{Mengapa deteksi pneumonia otomatis dari chest X-ray penting? Mengapa reproduksi hasil paper penting? Perkenalkan paper Ihongbe dkk.\ \cite{ihongbe2024xai} dan cakupan yang direproduksi (studi kasus 1, MobileNetV2 \cite{sandler2018mobilenetv2}, tanpa XAI dan user study). Tutup dengan daftar kontribusi laporan ini (2--3 butir).}
+Pneumonia masih menjadi masalah kesehatan global, terutama pada anak. Pada 2019, sebanyak 740.180 anak berusia di bawah lima tahun meninggal akibat pneumonia, atau sekitar 14\,\% dari seluruh kematian pada kelompok usia tersebut \cite{who2022pneumonia}. Chest X-ray adalah pemeriksaan pencitraan yang paling sering dilakukan, dan besarnya volume pemeriksaan ini mendorong pengembangan model \textit{deep learning} untuk membantu pembacaan citra secara otomatis, termasuk untuk mendeteksi pneumonia \cite{calli2021survey}.
+
+Ihongbe dkk.\ \cite{ihongbe2024xai} melaporkan bahwa MobileNetV2, arsitektur ringan yang dirancang untuk perangkat dengan sumber daya terbatas \cite{sandler2018mobilenetv2}, memberikan kinerja terbaik untuk deteksi pneumonia pada dataset chest X-ray anak dari Kermany dkk.\ \cite{kermany2018cell}, dengan accuracy 91,03\,\% dan F1 93,24\,\%. Ketersediaan kode penulis memungkinkan klaim ini diuji langsung dari sumber aslinya. Penelitian ini bertujuan mereproduksi hasil tersebut, kemudian menguji apakah lima modifikasi pada model tersebut mampu meningkatkan kinerjanya. Bagian XAI dan \textit{user study} pada paper asli berada di luar cakupan penelitian ini.
 
 % ---------------------------------------------------------------------
 \section{Data dan Metode}
 
 \subsection{Dataset}
-\petunjuk{Dataset chest X-ray Kermany dkk.\ \cite{kermany2018data, kermany2018cell}, salinan Kaggle yang dirujuk paper. Jumlah citra per kelas, sumber citra, dan ketidakseimbangan kelas.}
+Eksperimen dilakukan pada dataset chest X-ray pediatrik yang dipublikasikan oleh Kermany dkk.\ \cite{kermany2018data}, yaitu dataset yang sama dengan yang digunakan pada paper acuan. Dataset ini terdiri atas citra anterior-posterior dari pasien berusia satu hingga lima tahun di Guangzhou Women and Children's Medical Center yang dipilih secara retrospektif, masing-masing dengan label normal atau pneumonia \cite{kermany2018cell}. Penelitian ini menggunakan versi Kaggle yang juga dirujuk dalam kode penulis. Versi tersebut memuat 5.856 citra, terdiri atas 1.583 citra normal dan 4.273 citra pneumonia, atau tujuh citra lebih sedikit dibandingkan jumlah yang dilaporkan dalam paper. Distribusi kelasnya tidak seimbang, dengan proporsi pneumonia sekitar 73\,\%.
 
 \subsection{Pembagian Data dan Praproses}
-\petunjuk{Pembagian data: folder \texttt{train/} (1.341 normal / 3.875 pneumonia) sebagai data latih, folder \texttt{val/} (16 citra) tidak dipakai, dan folder \texttt{test/} (234 / 390) dipakai sebagai validasi sekaligus uji, mengikuti kode penulis. Praproses: ukuran input $224 \times 224$, normalisasi, augmentasi (bila ada) sesuai kode penulis.}
+Pembagian data mengikuti struktur folder bawaan dataset. Folder \texttt{train} yang berisi 5.216 citra (1.341 normal dan 3.875 pneumonia) digunakan sebagai data latih, sedangkan folder \texttt{test} yang berisi 624 citra (234 normal dan 390 pneumonia) digunakan sekaligus sebagai data validasi dan data uji. Folder \texttt{val} hanya memuat 16 citra sehingga tidak dilibatkan dalam pelatihan. Pengaturan ini dipertahankan agar hasil dapat dibandingkan secara langsung dengan paper.
+
+Setiap citra diubah ukurannya menjadi $224 \times 224$ piksel, dimuat dalam tiga kanal RGB, lalu dinormalisasi ke rentang $[-1, 1]$ menggunakan fungsi praproses bawaan MobileNetV2. Augmentasi pada data latih hanya berupa \textit{zoom} acak dalam rentang $\pm 10\,\%$ tanpa \textit{horizontal flip}, mengikuti kode penulis.
 
 \subsection{Model dan Konfigurasi Baseline}
-\petunjuk{MobileNetV2 pralatih ImageNet \cite{deng2009imagenet} dengan head dari kode penulis. Sajikan konfigurasi baseline dalam Tabel~\ref{tab:baseline} dan sebutkan perbedaan dengan paper (rujuk PAPER\_TO\_CODE.md di repository).}
+Model baseline menggunakan MobileNetV2 dengan bobot pralatih ImageNet sebagai ekstraktor fitur. Lapisan klasifikasi bawaannya diganti dengan \textit{head} yang terdiri atas \textit{global average pooling}, \textit{dropout}, lapisan \textit{dense} 256 neuron dengan regularisasi L2, \textit{dropout}, dan lapisan keluaran softmax dua kelas. Sebanyak 53 lapisan pertama dibekukan, sedangkan lapisan sisanya ikut dilatih. Model dioptimasi dengan Adam terhadap \textit{categorical cross-entropy}. Laju pembelajaran diturunkan secara adaptif oleh ReduceLROnPlateau, dan pelatihan dihentikan oleh \textit{early stopping} berdasarkan \textit{validation loss}. Rincian konfigurasi disajikan pada Tabel~\ref{tab:baseline}.
+
+Konfigurasi ini diambil dari kode penulis karena sebagian besar detailnya tidak dilaporkan dalam paper. Perbedaan terpenting terletak pada arsitektur. Paper menyebut MobileNetV2, sedangkan kode penulis menggunakan MobileNetV1. Baseline penelitian ini mengikuti teks paper, tetapi tetap mempertahankan jumlah 53 lapisan beku dari kode penulis, sehingga porsi lapisan yang dibekukan turun dari sekitar 58\,\% pada MobileNetV1 menjadi 33\,\% pada MobileNetV2. Perbedaan lainnya didokumentasikan dalam berkas \texttt{PAPER\_TO\_CODE.md} di repositori.
 
 \begin{table}[t]
   \centering
   \caption{Konfigurasi baseline}
   \label{tab:baseline}
-  \begin{tabular}{@{}ll@{}}
+  \begin{tabular}{@{}lp{0.58\linewidth}@{}}
     \toprule
-    Hyperparameter & Nilai \\
+    Komponen & Nilai \\
     \midrule
-    Backbone & \petunjuk{...} \\
-    Layer beku & \petunjuk{...} \\
-    Head & \petunjuk{...} \\
-    Ukuran input & \petunjuk{...} \\
-    Optimizer, \textit{learning rate} & \petunjuk{...} \\
-    \textit{Batch size} & \petunjuk{...} \\
-    Epoch maks., \textit{early stopping} & \petunjuk{...} \\
-    Scheduler & \petunjuk{...} \\
+    Backbone & MobileNetV2, bobot ImageNet \\
+    Lapisan beku & 53 pertama dari 159 \\
+    \textit{Head} & GAP, Dropout 0,5, Dense 256 (ReLU, L2 0,01), Dropout 0,5, Dense 2 (softmax) \\
+    Ukuran input & $224 \times 224 \times 3$ \\
+    Loss & \textit{Categorical cross-entropy} \\
+    Optimizer & Adam, \textit{learning rate} 0,001, \textit{decay} $10^{-4}$ \\
+    \textit{Batch size} & 32 \\
+    Epoch, \textit{early stopping} & Maks.\ 20, \textit{patience} 3 (\textit{val loss}) \\
+    Scheduler & ReduceLROnPlateau, faktor 0,2, \textit{patience} 1 \\
+    \textit{Seed} & 42 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Eksperimen Modifikasi}
-\petunjuk{Setiap anggota mengubah satu hal dari baseline (E1--E5). Untuk tiap eksperimen: apa yang diubah, rujukannya, dan hipotesis awal. Contoh E3: blok Squeeze-and-Excitation \cite{hu2018se} mengikuti Fırat dan Üzen \cite{firat2024msenet}, dievaluasi dengan 3 seed dan ensemble \cite{lakshminarayanan2017ensemble}.}
+Setiap eksperimen mengubah satu komponen baseline, sementara konfigurasi lainnya dipertahankan.
+
+\petunjuk{E1: apa yang diubah, rujukan, dan hipotesis.}
+
+\petunjuk{E2: apa yang diubah, rujukan, dan hipotesis.}
+
+\textit{E3: Blok Squeeze-and-Excitation.} Eksperimen ini didasarkan pada temuan Fırat dan Üzen yang memperoleh peningkatan akurasi setelah menambahkan blok Squeeze-and-Excitation (SE) pada MobileNetV2 untuk deteksi pneumonia pada dataset yang sama \cite{firat2024msenet}. Blok SE merupakan mekanisme \textit{channel attention} yang mempelajari bobot untuk setiap kanal peta fitur, sehingga kanal yang informatif diperkuat dan kanal yang kurang relevan diredam. Satu blok SE dengan rasio reduksi 16 disisipkan di antara keluaran MobileNetV2 ($7 \times 7 \times 1280$) dan \textit{head}, dengan tambahan 206.160 parameter. Modifikasi ini diharapkan meningkatkan accuracy dan F1 terhadap baseline.
+
+\petunjuk{E4: apa yang diubah, rujukan, dan hipotesis.}
+
+\petunjuk{E5: apa yang diubah, rujukan, dan hipotesis.}
 
 \subsection{Protokol Evaluasi}
-\petunjuk{Metrik: accuracy, precision, recall, F1, AUC pada test set (624 citra). Ambang ``tercapai'' ($\geq 95\,\%$ dari angka paper). Jumlah seed, perangkat (GPU Colab/Kaggle), dan total waktu training.}
+Model dievaluasi pada test set berisi 624 citra menggunakan accuracy, precision, recall, dan F1, dengan pneumonia sebagai kelas positif. Precision, recall, dan F1 disertakan karena distribusi kelas yang tidak seimbang membuat accuracy saja dapat menyesatkan. Keberhasilan reproduksi diukur melalui capaian, yaitu rasio antara hasil yang diperoleh dan angka yang dilaporkan paper. AUC yang dihitung dari probabilitas turut dilaporkan sebagai metrik pelengkap, tetapi tidak digunakan untuk menghitung capaian karena paper menghitung AUC dari label prediksi.
+
+Model yang diuji adalah bobot dari epoch dengan \textit{validation loss} terendah, dan kelas prediksi ditentukan dengan argmax probabilitas softmax. Agar sebanding dengan paper yang melaporkan satu angka untuk setiap model, seluruh hasil diperoleh dari satu kali pelatihan dengan \textit{seed} 42. Hasil pelatihan ulang dengan \textit{seed} 43 dan 44, beserta rata-rata ketiga \textit{seed}, tersedia di repositori sebagai informasi tambahan. Seluruh pelatihan dijalankan di Google Colab dengan GPU NVIDIA T4, TensorFlow 2.21, dan \texttt{tf\_keras}.
 
 % ---------------------------------------------------------------------
 \section{Hasil}
 
 \subsection{Reproduksi Baseline}
-\petunjuk{Hasil baseline dibandingkan dengan Tabel~1 paper. Gunakan Tabel~\ref{tab:hasil} dan kurva latih / confusion matrix dari folder \texttt{baseline/hasil/}.}
+\petunjuk{Hasil baseline dibandingkan dengan Tabel~1 paper. Gunakan Tabel~\ref{tab:hasil} dan kurva latih / confusion matrix dari folder \texttt{baseline/hasil/}. Tulis capaian dan statusnya secara eksplisit (tercapai / mendekati / belum mencapai ambang). Bila capaian $< 90\,\%$, analisis penyebab selisih wajib ditulis.}
 
 \begin{table}[t]
   \centering
-  \caption{Hasil pada test set. Angka di bawah hanya contoh format.}
+  \caption{Hasil pada test set. Capaian = F1 model $\div$ F1 paper. AUC dihitung dari probabilitas. Angka di bawah hanya contoh format.}
   \label{tab:hasil}
-  \begin{tabular}{@{}lcccc@{}}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccccc@{}}
     \toprule
-    Model & Acc.\ (\%) & Prec.\ (\%) & Rec.\ (\%) & F1 (\%) \\
+    Model & Acc. & Prec. & Rec. & F1 & AUC & Capaian \\
+    & (\%) & (\%) & (\%) & (\%) & (\%) & (\%) \\
     \midrule
-    Paper \cite{ihongbe2024xai} & 00,00 & 00,00 & 00,00 & 00,00 \\
-    Baseline & 00,00 & 00,00 & 00,00 & 00,00 \\
-    E1 & 00,00 & 00,00 & 00,00 & 00,00 \\
-    E2 & 00,00 & 00,00 & 00,00 & 00,00 \\
-    E3 & 00,00 & 00,00 & 00,00 & 00,00 \\
-    E4 & 00,00 & 00,00 & 00,00 & 00,00 \\
-    E5 & 00,00 & 00,00 & 00,00 & 00,00 \\
+    Paper \cite{ihongbe2024xai} & 00,00 & 00,00 & 00,00 & 00,00 & -- & -- \\
+    Baseline & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E1 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E2 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E3 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E4 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E5 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -135,7 +157,7 @@ pneumonia, chest X-ray, MobileNetV2, \textit{transfer learning}, reproduksi
 
 % ---------------------------------------------------------------------
 \section{Pembahasan}
-\petunjuk{Bagian terpenting. Jangan hanya mengulang angka: jelaskan \emph{mengapa}. Apakah baseline berhasil direproduksi dan apa penyebab selisihnya? Modifikasi mana yang berpengaruh dan mana yang tidak? Apakah selisih antar-eksperimen lebih besar daripada variasi antar-seed? Keterbatasan (test set dipakai juga sebagai validasi, satu dataset, jumlah run).}
+\petunjuk{Bagian terpenting. Jangan hanya mengulang angka: jelaskan \emph{mengapa}. Apakah baseline berhasil direproduksi dan apa penyebab selisihnya? Modifikasi mana yang berpengaruh dan mana yang tidak? Apakah selisih antar-eksperimen lebih besar daripada variasi antar-seed? Setiap penjelasan selisih harus didukung bukti (kurva latih, variasi antar-seed, perbedaan konfigurasi dengan paper), bukan dugaan. Keterbatasan (test set dipakai juga sebagai validasi, satu dataset, jumlah run).}
 
 % ---------------------------------------------------------------------
 \section{Kesimpulan}
@@ -152,7 +174,7 @@ pneumonia, chest X-ray, MobileNetV2, \textit{transfer learning}, reproduksi
 \end{tabular}
 
 \section*{Kode dan Data}
-Kode, notebook beserta output, dan seluruh hasil run tersedia di \url{https://github.com/Escavora/replikasi-chestXray}.
+Kode, notebook beserta output, dan seluruh hasil run tersedia di \url{https://github.com/Escavora/replikasi-chestXray} (tag \texttt{v1.0}). Pemetaan persamaan dan bagian paper ke kode ada di \texttt{PAPER\_TO\_CODE.md}. Video penjelasan: \petunjuk{tautan YouTube}.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
