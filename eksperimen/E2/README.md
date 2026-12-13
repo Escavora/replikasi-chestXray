@@ -1,4 +1,10 @@
+<div align="center">
+
 # E2: Augmentasi Geometrik dan Kecerahan untuk Mengurangi Overfitting
+
+</div>
+
+<div align="center">
 
 |                         |                                                                                           |
 | ----------------------- | ----------------------------------------------------------------------------------------- |
@@ -6,6 +12,8 @@
 | Notebook                | [E2.ipynb](E2.ipynb)                                                                      |
 | Hasil                   | [hasil/](hasil/) (disalin dari `MyDrive/hasil/E2/<VARIAN>_seed<SEED>/`, tanpa file model) |
 | Perubahan dari baseline | Augmentasi data latih ditambah rotasi, geser, dan kecerahan                               |
+
+</div>
 
 ## Ringkasan
 
