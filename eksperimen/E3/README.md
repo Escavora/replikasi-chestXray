@@ -122,9 +122,19 @@ Capaian terhadap paper: ensemble accuracy 104,04%, precision 106,99%, recall 98,
 
 ### 4.3 Kurva pelatihan dan confusion matrix
 
+**E3 (3 seed):** kurva val_loss dan val_accuracy tiga seed.
+
 ![Kurva val_loss dan val_accuracy tiga seed](hasil/E3/kurva_3seed.png)
 
-![Confusion matrix ensemble](hasil/E3/confusion_matrix_ensemble.png)
+**E3 tambahan (SE + 92 layer beku, seed 42):** kurva loss dan akurasi latih serta validasi.
+
+![Kurva latih E3 tambahan](hasil/E3_tambahan/kurva_latih.png)
+
+**Confusion matrix:**
+
+| E3 ensemble (FP 23 / FN 10) | E3 tambahan (FP 30 / FN 9) |
+|:---:|:---:|
+| <img src="hasil/E3/confusion_matrix_ensemble.png" alt="Confusion matrix ensemble" width="300"> | <img src="hasil/E3_tambahan/confusion_matrix.png" alt="Confusion matrix E3 tambahan" width="300"> |
 
 ## 5. Analisis
 
