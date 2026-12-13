@@ -6,6 +6,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `2026-12-13 13:45 WIB` — Report sections written in `docs/laporan/`: introduction, dataset, data split and preprocessing, baseline model with filled configuration table, E3 design, and evaluation protocol (seed 42 as the reported result, AUC as a supplementary metric); verified references from 2021 onward added (WHO 2022, Çallı et al. 2021) and an AUC column added to the results table (169c1d6, @Elfanovianaa)
 - `2026-12-12 14:51 WIB` — E2 data flow diagram (training augmentation, an example of each transform, 3-seed evaluation) in `eksperimen/E2/diagram/` with its draw.io source, shown in the E2 README (eb504f2, @Escavora)
 - `2026-12-12 14:13 WIB` — IEEE conference report template in `docs/laporan/` (LaTeX source, bibliography, compiled PDF) adapted for this group: title, five authors with one ITERA affiliation, sections for data, baseline, experiments E1–E5, best experiment, and discussion; content not filled yet (ee6a1ff, @Elfanovianaa)
 - `2026-12-12 13:46 WIB` — E3 architecture diagram (MobileNetV2 + SE block, 3-seed evaluation and ensemble) in `eksperimen/E3/diagram/`, shown in the E3 README (955668a, @Elfanovianaa)
