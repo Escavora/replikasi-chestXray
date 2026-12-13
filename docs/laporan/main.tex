@@ -126,24 +126,43 @@ Model yang diuji adalah bobot dari epoch dengan \textit{validation loss} terenda
 \section{Hasil}
 
 \subsection{Reproduksi Baseline}
-\petunjuk{Hasil baseline dibandingkan dengan Tabel~1 paper. Gunakan Tabel~\ref{tab:hasil} dan kurva latih / confusion matrix dari folder \texttt{baseline/hasil/}. Tulis capaian dan statusnya secara eksplisit (tercapai / mendekati / belum mencapai ambang). Bila capaian $< 90\,\%$, analisis penyebab selisih wajib ditulis.}
+Reimplementasi baseline MobileNetV2 (53 lapisan pertama dibekukan, menyisakan 2.496.834 dari 2.586.434 parameter dilatih) berhasil mereproduksi dan melampaui tolok ukur Ihongbe dkk.~\cite{ihongbe2024xai} pada seluruh 624 citra uji (\textit{seed} 42, Tabel~\ref{tab:hasil}). Model memperoleh \textit{accuracy} 94,55\,\% (590/624), \textit{precision} 95,18\,\%, \textit{recall} 96,15\,\%, dan F1 95,66\,\%, setara capaian 103,9\,\% (\textit{accuracy}) dan 102,6\,\% (F1) terhadap target paper (91,03\,\% dan 93,24\,\%) serta melampaui ambang keberhasilan 95\,\% (86,48\,\% dan 88,58\,\%). Diskriminasi probabilistik mencapai AUC 98,70\,\%, sementara AUC berbasis prediksi diskrit mengikuti protokol penulis sebesar 0,94 berbanding 0,88 pada Fig.~3a paper~\cite{ihongbe2024xai}. Pada \textit{confusion matrix} Gambar~\ref{fig:baseline}(b) (215 TN, 19 FP, 15 FN, 375 TP), baseline menggeser titik operasi ke arah spesifisitas yang lebih tinggi: \textit{precision} meningkat $+7,05$ poin dengan penurunan moderat pada sensitivitas (\textit{recall} $-2,82$ poin).
+
+\begin{figure*}[t]
+  \centering
+  \begin{minipage}[b]{0.64\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{baseline_kurva_latih}
+    \par\vspace{2pt}{\footnotesize (a) Kurva \textit{loss} dan \textit{accuracy} latih--validasi}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[b]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{baseline_confusion_matrix}
+    \par\vspace{2pt}{\footnotesize (b) \textit{Confusion matrix} pada \textit{test set}}
+  \end{minipage}
+  \caption{Hasil baseline pada \textit{seed} 42: (a) titik biru menandai epoch terbaik ke-2 (\textit{val loss} 0,31), dan (b) evaluasi pada 624 citra uji (215 TN, 19 FP, 15 FN, 375 TP).}
+  \label{fig:baseline}
+\end{figure*}
+
+Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini yang diikuti divergensi generalisasi. \textit{Validation loss} mencapai titik minimum pada epoch ke-2 (0,31 dengan \textit{validation accuracy} 94,57\,\%), kemudian meningkat menjadi 0,36, 0,64, dan 0,70 pada epoch ke-3 hingga ke-5 sementara \textit{training accuracy} terus menanjak ke 99,52\,\% (\textit{training loss} 0,03). Kenaikan \textit{validation loss} memicu \texttt{ReduceLROnPlateau} menurunkan \textit{learning rate} bertahap ($10^{-3} \rightarrow 2\times 10^{-4} \rightarrow 4\times 10^{-5}$) hingga \textit{early stopping} menghentikan pelatihan pada epoch ke-5 dan memulihkan bobot epoch ke-2. Berbeda dari Fig.~1 paper~\cite{ihongbe2024xai} yang mencapai titik terbaik pada epoch ke-5 dan berhenti di epoch ke-8, fraksi lapisan beku pada MobileNetV2 jauh lebih kecil ($\approx 33\,\%$ vs.\ $\approx 58\,\%$ pada MobileNetV1 kode penulis), memperbesar kapasitas adaptif sekaligus mempercepat \textit{overfitting}. Untuk mengukur kestabilan stokastik, pelatihan ulang pada \textit{seed} 43 dan 44 menghasilkan \textit{accuracy} 90,71\,\% (F1 93,03\,\%) dan 92,95\,\% (F1 94,42\,\%), sehingga agregat tiga \textit{seed} mencatat $92,74 \pm 1,93\,\%$ (\textit{accuracy}) dan $94,37 \pm 1,32\,\%$ (F1).
 
 \begin{table}[t]
   \centering
-  \caption{Hasil pada test set. Capaian = F1 model $\div$ F1 paper. AUC dihitung dari probabilitas. Angka di bawah hanya contoh format.}
+  \caption{Hasil pada test set. Capaian = F1 model $\div$ F1 paper. AUC dihitung dari probabilitas. Baris E1, E2, E4, dan E5 masih berupa placeholder.}
   \label{tab:hasil}
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{3.5pt}
   \begin{tabular}{@{}lcccccc@{}}
     \toprule
     Model & Acc. & Prec. & Rec. & F1 & AUC & Capaian \\
     & (\%) & (\%) & (\%) & (\%) & (\%) & (\%) \\
     \midrule
-    Paper \cite{ihongbe2024xai} & 00,00 & 00,00 & 00,00 & 00,00 & -- & -- \\
-    Baseline & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    Paper \cite{ihongbe2024xai} & 91,03 & 88,13 & 98,97 & 93,24 & -- & -- \\
+    Baseline & 94,55 & 95,18 & 96,15 & 95,66 & 98,70 & 102,6 \\
     E1 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
     E2 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
-    E3 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
-    E3 (92 beku) & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E3 & 94,71 & 94,29 & 97,44 & 95,84 & 98,50 & 102,8 \\
+    E3 (92 beku) & 93,75 & 92,70 & 97,69 & 95,13 & 98,11 & 102,0 \\
     E4 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
     E5 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
     \bottomrule
@@ -151,14 +170,31 @@ Model yang diuji adalah bobot dari epoch dengan \textit{validation loss} terenda
 \end{table}
 
 \subsection{Hasil Eksperimen E1--E5}
-\petunjuk{Satu paragraf per eksperimen: hasil dibanding baseline dan apakah hipotesis terbukti. Gunakan grafik dari folder \texttt{eksperimen/E*/hasil/} (boleh digabung agar hemat tempat). Setiap gambar dan tabel harus dirujuk dan dibahas di teks.}
 
-\subsection{Eksperimen Terbaik}
-\petunjuk{Eksperimen dengan F1 tertinggi dibandingkan dengan baseline dan paper (capaian dalam persen). Apakah selisihnya lebih besar daripada variasi antar-seed? (1 citra uji = 0,16 poin.) Perhatikan bahwa jumlah run tiap eksperimen bisa berbeda (1 run vs 3 seed). Bila tidak ada yang unggul secara jelas, tulis demikian.}
+\petunjuk{E1: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
+
+\petunjuk{E2: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
+
+\textit{E3: Blok Squeeze-and-Excitation.} Pada evaluasi tiga \textit{seed} (42, 43, dan 44), model SE memperoleh \textit{accuracy} 88,30\,\%, 94,71\,\%, dan 94,39\,\% (rata-rata $92,47 \pm 3,61\,\%$) serta F1 91,32\,\%, 95,67\,\%, dan 95,59\,\% ($94,19 \pm 2,49\,\%$), berselisih $-0,27$ poin \textit{accuracy} dan $-0,18$ poin F1 terhadap rata-rata tiga \textit{seed} baseline ($92,74 \pm 1,93\,\%$ dan $94,37 \pm 1,32\,\%$), sehingga hipotesis blok SE meningkatkan model tunggal tidak terbukti. Ketidakstabilan dipicu interaksi \texttt{ReduceLROnPlateau} dan \texttt{EarlyStopping} (Gambar~\ref{fig:e3}): pada \textit{seed} 42, lonjakan \textit{validation loss} di epoch ke-2 memotong \textit{learning rate} terlalu dini dan menghentikan pelatihan di epoch ke-4 pada bobot epoch pertama, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5. Penggabungan tiga \textit{seed} melalui ensemble rata-rata probabilitas~\cite{lakshminarayanan2017ensemble} mencapai \textit{accuracy} 94,71\,\% (591/624), \textit{precision} 94,29\,\%, \textit{recall} 97,44\,\%, F1 95,84\,\%, dan AUC 98,50\,\% (Tabel~\ref{tab:hasil}, dengan 211 TN, 23 FP, 10 FN, dan 380 TP) karena kesalahan antar-\textit{seed} saling mengompensasi (\textit{seed} 42 menghasilkan 67 FP, sedangkan \textit{seed} 43 menghasilkan 25 FN), meskipun selisihnya terhadap baseline \textit{seed} 42 hanya $+0,16$ poin \textit{accuracy} (1 citra) dan $+0,18$ poin F1. Pada varian tambahan 92 lapisan beku (\textit{seed} 42), model mencatat \textit{accuracy} 93,75\,\% dan F1 95,13\,\% ($-0,80$ dan $-0,53$ poin dari baseline \textit{seed} 42) dan tetap mengalami \textit{overfitting} (\textit{training accuracy} 99,60\,\%, \textit{validation loss} naik dari 0,31 di epoch ke-7 ke 0,53 di epoch ke-10) karena pembekuan hanya memangkas 7,7\,\% parameter terlatih (2.702.994 ke 2.493.778), sehingga hipotesis tambahan juga tidak terbukti.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{e3_kurva_3seed}
+  \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E3 (MobileNetV2 + blok SE) pada tiga \textit{seed}: \textit{seed} 42 berhenti dini di epoch ke-4 akibat lonjakan \textit{loss} pada epoch ke-2, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5.}
+  \label{fig:e3}
+\end{figure*}
+
+\petunjuk{E4: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
+
+\petunjuk{E5: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
 
 % ---------------------------------------------------------------------
 \section{Pembahasan}
-\petunjuk{Bagian terpenting. Jangan hanya mengulang angka: jelaskan \emph{mengapa}. Apakah baseline berhasil direproduksi dan apa penyebab selisihnya? Modifikasi mana yang berpengaruh dan mana yang tidak? Apakah selisih antar-eksperimen lebih besar daripada variasi antar-seed? Setiap penjelasan selisih harus didukung bukti (kurva latih, variasi antar-seed, perbedaan konfigurasi dengan paper), bukan dugaan. Keterbatasan (test set dipakai juga sebagai validasi, satu dataset, jumlah run).}
+\petunjuk{Bagian terpenting. Jangan hanya mengulang angka: jelaskan \emph{mengapa}. Apakah baseline berhasil direproduksi dan apa penyebab selisihnya? Modifikasi mana yang berpengaruh dan mana yang tidak? Apakah selisih antar-eksperimen lebih besar daripada variasi antar-seed? Setiap penjelasan selisih harus didukung bukti (kurva latih, variasi antar-seed, perbedaan konfigurasi dengan paper), bukan dugaan.}
+
+% ---------------------------------------------------------------------
+\section{Keterbatasan}
+\petunjuk{Keterbatasan penelitian (test set dipakai juga sebagai validasi, pergeseran distribusi dan satu dataset, evaluasi utama satu seed, perbedaan pembekuan layer kode penulis, serta keterbatasan khusus eksperimen E1--E5).}
 
 % ---------------------------------------------------------------------
 \section{Kesimpulan}
