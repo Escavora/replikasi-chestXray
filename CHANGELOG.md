@@ -42,3 +42,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Removed
 
 - `2026-12-11 11:18 WIB` — The `src/` training pipeline, the notebooks that called it (main, e1–e3, xai), and `requirements.txt`; all runs now use self-contained Colab notebooks (235c91e, @Escavora)
+
+### Fixed
+
+- `2026-12-14 23:08 WIB` — Report: broken characters in the E3 citation names, a leftover placeholder note in the results table caption, and a discussion section that named E5 as best although the E3 ensemble has the highest F1 (1354aa2, @Escavora)
