@@ -4,8 +4,12 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.0] - 2026-12-14
+
 ### Added
 
+- `2026-12-14 23:35 WIB` — Presentation slides `docs/Slide-DL-RA-Overwhelmed` (PowerPoint and PDF): 13 slides for a 10-minute talk, plus 2 hidden backup slides and Q&A speaker notes in the PowerPoint file (8ff2ed6, @Escavora)
+- `2026-12-14 23:35 WIB` — Section 4 of `PAPER_TO_CODE.md`: limitations inherited from the authors' code, their effect, and how they were handled (de89710, @Escavora)
 - `2026-12-13 17:57 WIB` — E2 sections in the report (`docs/laporan/`): augmentation and TTA method, results against the baseline with the results table row, and a 3-seed validation loss and accuracy figure for E2b (18abaa7, @Escavora)
 - `2026-12-13 17:24 WIB` — Report results in `docs/laporan/`: baseline reproduction (94,55% accuracy, 95,66% F1, 103,9%/102,6% of paper), 3-seed stability, and E3 SE-block + freeze-92 analysis, with figures `baseline_kurva_latih`, `baseline_confusion_matrix`, `e3_kurva_3seed`; results table filled for paper, baseline, E3, and freeze-92; new limitations section stubbed (7f36216, @Elfanovianaa)
 - `2026-12-13 17:24 WIB` — E3 README figures: 3-seed validation curves, freeze-92 training curve, and a side-by-side confusion matrix table comparing the ensemble and freeze-92 variant (59f3ccb, @Elfanovianaa)
@@ -46,3 +50,6 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - `2026-12-14 23:08 WIB` — Report: broken characters in the E3 citation names, a leftover placeholder note in the results table caption, and a discussion section that named E5 as best although the E3 ensemble has the highest F1 (1354aa2, @Escavora)
+
+[Unreleased]: https://github.com/Escavora/replikasi-chestXray/compare/v1.0...HEAD
+[1.0]: https://github.com/Escavora/replikasi-chestXray/releases/tag/v1.0
