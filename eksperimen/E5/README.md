@@ -36,8 +36,6 @@ Buda dkk. (2018) menunjukkan bahwa ketidakseimbangan kelas menurunkan kinerja CN
 
 ### 2.1 Perubahan dibanding baseline
 
-![Arsitektur E5: (a) model dengan loss berbobot kelas, (b) detail bobot kelas, (c) evaluasi 3 seed](diagram/arsitektur_E5.png)
-
 | | Baseline | E5 |
 |---|---|---|
 | Arsitektur | MobileNetV2 → GAP → Dropout 0,5 → Dense 256 → Dropout 0,5 → Softmax | sama |
@@ -103,7 +101,6 @@ Akibatnya, selisih E5 terhadap baseline tidak dapat dikaitkan hanya pada bobot k
 
 Capaian terhadap paper (rata-rata E5): accuracy 102,11%, precision 107,74%, recall 94,91%, F1 101,13%. Satu citra uji setara 0,16 poin akurasi; selisih yang lebih kecil daripada simpangan baku antar-seed tidak dianggap perbaikan.
 
-![Tabel metrik E5](hasil/tabel_metrik.png)
 
 ### 4.2 Perbandingan per seed dengan baseline
 
