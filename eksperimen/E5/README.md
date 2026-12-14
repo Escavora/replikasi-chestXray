@@ -30,10 +30,13 @@ Buda dkk. (2018) menunjukkan bahwa ketidakseimbangan kelas menurunkan kinerja CN
 
 **Hipotesis:** dengan bobot kelas, jumlah false positive turun dan precision naik; recall boleh turun sedikit. Akurasi dan F1 belum tentu naik.
 
+**Hipotesis tambahan (callback):** dengan patience yang lebih besar, learning rate tidak turun terlalu cepat dan pelatihan tidak berhenti sebelum model pulih dari lonjakan `val_loss`, sehingga hasil antar-seed lebih stabil. Ini perubahan kedua pada E5 (lihat 2.4); eksperimen ini tidak dirancang untuk mengujinya secara terpisah.
+
 ## 2. Rancangan Eksperimen
 
 ### 2.1 Perubahan dibanding baseline
 
+![Arsitektur E5: (a) model dengan loss berbobot kelas, (b) detail bobot kelas, (c) evaluasi 3 seed](diagram/arsitektur_E5.png)
 
 | | Baseline | E5 |
 |---|---|---|
@@ -66,6 +69,12 @@ Mengikuti `PAPER_TO_CODE.md`: `train/` (5.216 citra) untuk melatih, `test/` (624
 2. Dilaporkan hasil tiap seed serta rata-rata ± simpangan baku (n − 1).
 3. Pembanding adalah baseline 3 seed: seed 42 dari [baseline/hasil/](../../baseline/hasil/), seed 43 dan 44 dari [E2/hasil/](../E2/hasil/). Tidak ada ensemble.
 
+### 2.4 Dua perubahan sekaligus
+
+Aturan tugas meminta satu perubahan per eksperimen. E5 mengubah dua hal: (1) bobot kelas, dan (2) profil callback `longgar` (patience 2 dan 5 menggantikan 1 dan 3 pada baseline). Perubahan kedua dipilih karena paper tidak menyebut nilai patience, sedangkan nilai di kode penulis (1 dan 3) memotong learning rate lima kali lipat setiap satu epoch tidak membaik.
+
+Akibatnya, selisih E5 terhadap baseline tidak dapat dikaitkan hanya pada bobot kelas. Run tanpa class weight dengan callback `longgar` (atau run dengan class weight dan callback penulis) tidak dijalankan, sehingga kedua efek tidak dapat dipisahkan. Selisih terhadap baseline dibaca sebagai efek gabungan kedua perubahan.
+
 ## 3. Cara Menjalankan
 
 1. Buka `eksperimen/E5/E5.ipynb` di Google Colab (File → Open notebook → GitHub).
@@ -73,7 +82,7 @@ Mengikuti `PAPER_TO_CODE.md`: `train/` (5.216 citra) untuk melatih, `test/` (624
 3. Isi kredensial Kaggle: upload `kaggle.json`, atau tambahkan `KAGGLE_USERNAME` dan `KAGGLE_KEY` di menu Secrets.
 4. Di sel konfigurasi pastikan `USE_CLASS_WEIGHT = True` dan `CALLBACK_PROFILE = 'longgar'`.
 5. **Runtime → Run all** (sekitar 1,5 jam untuk tiga seed; 25–31 menit per seed). Hasil tersimpan di `MyDrive/hasil/E5_cw_longgar/`.
-6. Salin berkas JSON, CSV, dan PNG ke folder `hasil/E5/`. File model `.keras` dan `.h5` tetap di Drive.
+6. Salin berkas JSON, CSV, dan PNG ke folder `hasil/`. File model `.keras` dan `.h5` tetap di Drive.
 
 ## 4. Hasil
 
@@ -94,6 +103,7 @@ Mengikuti `PAPER_TO_CODE.md`: `train/` (5.216 citra) untuk melatih, `test/` (624
 
 Capaian terhadap paper (rata-rata E5): accuracy 102,11%, precision 107,74%, recall 94,91%, F1 101,13%. Satu citra uji setara 0,16 poin akurasi; selisih yang lebih kecil daripada simpangan baku antar-seed tidak dianggap perbaikan.
 
+![Tabel metrik E5](hasil/tabel_metrik.png)
 
 ### 4.2 Perbandingan per seed dengan baseline
 
@@ -146,12 +156,25 @@ Ini adalah pengamatan, bukan bukti sebab-akibat: E5 tidak memiliki run dengan ca
 
 Akurasi latih mencapai 99,9% di akhir pelatihan, sedangkan akurasi validasi sekitar 89 sampai 90%, selisih sekitar 10 poin. Pada epoch terbaik selisihnya 4,8 poin (seed 42), 8,3 poin (seed 43), dan 7,0 poin (seed 44). Akurasi latih dihitung dalam mode latih dengan augmentasi dan dropout, dan sebagian selisih juga berasal dari perbedaan distribusi antara data latih dan test (NORMAL 25,7% di data latih, 37,5% di test).
 
+### 5.6 Yang dapat dan tidak dapat disimpulkan
+
+Karena E5 mengubah bobot kelas dan callback sekaligus, tidak semua pertanyaan dapat dijawab dari hasil ini.
+
+| Pernyataan | Dapat disimpulkan? | Dasar |
+|---|---|---|
+| E5 (gabungan kedua perubahan) melampaui paper pada accuracy, precision, dan F1 | Ya, dengan catatan angka paper hanya satu run | Capaian 102,11%, 107,74%, dan 101,13% |
+| E5 berbeda dari baseline pada accuracy atau F1 | Tidak | +0,21 dan −0,07 poin, lebih kecil daripada simpangan baku |
+| Bobot kelas menurunkan false positive | Tidak konsisten | Hanya terjadi pada seed 43 (lihat 5.1) |
+| Callback `longgar` membuat hasil antar-seed lebih stabil | Tidak terlihat | Simpangan baku accuracy 1,69 (E5) lawan 1,93 (baseline), selisih terlalu kecil untuk dibedakan |
+| Efek bobot kelas saja | Tidak dapat dipisahkan | Dua perubahan sekaligus, tanpa run kontrol |
+
 ## 6. Kesimpulan
 
 1. Rata-rata tiga seed E5 mencapai accuracy 92,95% dan F1 94,30%, melampaui paper (91,03% dan 93,24%), tetapi recall (93,93%) berada di bawah paper (98,97%).
 2. Bobot kelas belum terbukti memperbaiki kinerja dibanding baseline: selisih accuracy dan F1 (+0,21 dan −0,07 poin) lebih kecil daripada variasi antar-seed.
 3. Total false positive turun dan false negative naik, tetapi arah ini tidak konsisten antar-seed dan sebagian besar berasal dari seed 43.
 4. Pelatihan tetap tidak stabil pada learning rate 1e-3 meskipun callback dilonggarkan, dan efek callback tidak dapat dipisahkan dari efek bobot kelas pada eksperimen ini.
+5. Untuk memisahkan kedua efek diperlukan run kontrol (lihat Pekerjaan Lanjutan); ini belum dilakukan.
 
 ## 7. Keterbatasan
 
@@ -162,6 +185,13 @@ Akurasi latih mencapai 99,9% di akhir pelatihan, sedangkan akurasi validasi seki
 - Bobot "balanced" mengandaikan kelas 50:50, sedangkan test set berisi 37,5% NORMAL. Skema bobot lain (misalnya oversampling) tidak diuji.
 - Validasi per epoch memakai 608 dari 624 citra (19 langkah × batch 32, mengikuti kode penulis), sedangkan evaluasi akhir memakai 624 citra.
 
+## Pekerjaan Lanjutan
+
+Untuk memisahkan efek bobot kelas dari efek callback, notebook yang sama dapat dijalankan ulang dengan salah satu pengaturan di sel konfigurasi:
+
+- `USE_CLASS_WEIGHT = False` dan `CALLBACK_PROFILE = 'longgar'`: kontrol tanpa bobot kelas pada callback yang sama (hasil tersimpan di `MyDrive/hasil/E5_nocw_longgar/`). Dibandingkan dengan E5, selisihnya adalah efek bobot kelas.
+- `USE_CLASS_WEIGHT = True` dan `CALLBACK_PROFILE = 'penulis'`: bobot kelas dengan callback baseline. Dibandingkan dengan baseline, selisihnya adalah efek bobot kelas.
+
 ## Berkas Hasil
 
 | Berkas | Isi |
@@ -171,7 +201,7 @@ Akurasi latih mencapai 99,9% di akhir pelatihan, sedangkan akurasi validasi seki
 | `prediksi_test_E5_cw_longgar.csv` | Probabilitas PNEUMONIA tiap citra uji dari ketiga seed |
 | `kurva_cw_longgar.png`, `confusion_matrix_cw_longgar.png` | Gambar untuk laporan |
 | `tabel_metrik.png` | Gambar tabel metrik untuk laporan |
-| `../diagram/arsitektur_E5.png` | Diagram arsitektur dan pengaturan pelatihan (di luar folder hasil) |
+| `diagram/arsitektur_E5.png` | Diagram arsitektur, detail bobot kelas, dan alur evaluasi 3 seed (di folder `E5/`, di luar `hasil/`) |
 
 ## Rujukan
 

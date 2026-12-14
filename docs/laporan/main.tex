@@ -115,7 +115,7 @@ Setiap eksperimen mengubah satu komponen baseline, sementara konfigurasi lainnya
 
 \textit{E4: Kedalaman Fine-tuning.} Baseline membekukan 53 lapisan pertama, angka yang diwarisi dari kode penulis untuk MobileNetV1, sedangkan paper hanya menyebut bahwa model pralatih di-\textit{fine-tune} tanpa menyebut jumlah lapisan yang dibekukan \cite{ihongbe2024xai}. Pada MobileNetV2, angka itu setara sekitar 33\,\% jumlah lapisan tetapi hanya memangkas 2,2\,\% parameter terlatih (2.552.322 menjadi 2.496.834), karena lapisan awal jaringan berukuran kecil. Lapisan yang lebih dalam semakin spesifik terhadap tugas asalnya sehingga kurang dapat dipindahkan ke tugas lain \cite{yosinski2014transferable}, dan pada citra medis, baik \textit{fine-tuning} dangkal (hanya lapisan akhir) maupun dalam (seluruh lapisan) belum tentu optimal untuk setiap aplikasi \cite{tajbakhsh2016fine}. Karena itu jumlah lapisan beku diubah menjadi 0, 100, dan 154 (seluruh lapisan dasar, sehingga hanya \textit{head} dengan 328.450 parameter yang dilatih), lalu dibandingkan dengan baseline 53 lapisan (parameter terlatih 2.552.322, 2.189.890, dan 328.450 untuk ketiganya). Hipotesisnya, 0 dan 53 lapisan beku setara karena selisih parameternya kecil, sedangkan pembekuan yang lebih dalam (100 dan 154) menurunkan kinerja karena fitur ImageNet tidak cukup menyesuaikan diri dengan citra X-ray. Tiap konfigurasi dilatih dengan tiga \textit{seed} (42, 43, dan 44), sehingga terdapat 12 kali pelatihan.
 
-\petunjuk{E5: apa yang diubah, rujukan, dan hipotesis.}
+\textit{E5: Pembobotan Kelas dan Penyesuaian Callback.} Eksperimen ini menguji penggunaan \textit{class weight} untuk mengatasi ketidakseimbangan kelas pada data latih, yang terdiri atas 1.341 citra NORMAL (25,7\,\%) dan 3.875 citra PNEUMONIA (74,3\,\%). Bobot kelas dihitung menggunakan rumus $n/(2 \times n_c)$, dengan $n$ sebagai jumlah seluruh data latih dan $n_c$ sebagai jumlah data pada kelas terkait. Berdasarkan perhitungan tersebut, bobot kelas NORMAL sebesar 1,945 dan PNEUMONIA sebesar 0,673. Bobot diterapkan pada \textit{loss} pelatihan, sedangkan \textit{validation loss} tetap dihitung tanpa pembobotan. Selain itu, digunakan profil callback yang lebih longgar dengan mengubah \texttt{ReduceLROnPlateau} dari \textit{patience} 1 menjadi 2 dan \texttt{EarlyStopping} dari 3 menjadi 5. Penyesuaian ini bertujuan memberikan kesempatan lebih besar bagi model untuk memulihkan kinerja validasinya. Model dilatih menggunakan tiga \textit{seed} (42, 43, dan 44). Hipotesisnya, pembobotan kelas dapat mengurangi \textit{false positive} dan meningkatkan \textit{precision}, meskipun berpotensi menurunkan \textit{recall}.
 
 \subsection{Protokol Evaluasi}
 Model dievaluasi pada test set berisi 624 citra menggunakan accuracy, precision, recall, dan F1, dengan pneumonia sebagai kelas positif. Precision, recall, dan F1 disertakan karena distribusi kelas yang tidak seimbang membuat accuracy saja dapat menyesatkan. Keberhasilan reproduksi diukur melalui capaian, yaitu rasio antara hasil yang diperoleh dan angka yang dilaporkan paper. AUC yang dihitung dari probabilitas turut dilaporkan sebagai metrik pelengkap, tetapi tidak digunakan untuk menghitung capaian karena paper menghitung AUC dari label prediksi.
@@ -167,7 +167,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
     E4 (beku 53) & 92,68 & 94,38 & 93,93 & 94,14 & 98,13 & 101,0 \\
     E4 (beku 100) & 89,48 & 88,06 & 96,75 & 92,07 & 96,07 & 98,7 \\
     E4 (beku 154) & 86,06 & 82,74 & 98,21 & 89,80 & 96,23 & 96,3 \\
-    E5 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E5 (3 seed) & 92,95 & 94,95 & 93,93 & 94,30 & 98,32 & 101,1 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -184,6 +184,13 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
   \includegraphics[width=0.88\textwidth]{e3_kurva_3seed}
   \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E3 (MobileNetV2 + blok SE) pada tiga \textit{seed}: \textit{seed} 42 berhenti dini di epoch ke-4 akibat lonjakan \textit{loss} pada epoch ke-2, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5.}
   \label{fig:e3}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{e5_kurva_3seed}
+  \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E5 (MobileNetV2 + \textit{class weight}) pada tiga \textit{seed}: ketiga \textit{seed} menunjukkan fluktuasi \textit{validation loss} pada awal pelatihan meskipun \textit{patience} callback diperbesar, dengan titik \textit{validation loss} terendah masing-masing pada epoch ke-8, ke-6, dan ke-8 untuk \textit{seed} 42, 43, dan 44.}
+  \label{fig:e5}
 \end{figure*}
 
 \subsection{Hasil Eksperimen E1--E5}
@@ -204,7 +211,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
 %   \label{fig:e4}
 % \end{figure}
 
-\petunjuk{E5: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
+\textit{E5: Pembobotan Kelas dan Penyesuaian Callback.} Pada evaluasi tiga \textit{seed}, E5 memperoleh rata-rata \textit{accuracy} $92,95 \pm 1,69\,\%$, \textit{precision} $94,95 \pm 3,50\,\%$, \textit{recall} $93,93 \pm 5,63\,\%$, F1 $94,30 \pm 1,58\,\%$, dan AUC $98,32 \pm 0,21\,\%$. Dibandingkan rata-rata tiga \textit{seed} baseline, \textit{accuracy} meningkat 0,21 poin dan \textit{precision} meningkat 2,88 poin, sedangkan \textit{recall} turun 2,99 poin dan F1 turun 0,07 poin. Seluruh selisih tersebut perlu dilihat bersama variasi antar-\textit{seed}, sehingga belum cukup untuk menyatakan adanya peningkatan kinerja. Secara keseluruhan, jumlah \textit{false positive} turun dari 100 menjadi 61, tetapi \textit{false negative} meningkat dari 36 menjadi 71. Perubahan ini terutama dipengaruhi \textit{seed} 43, ketika FP turun dari 55 menjadi 5, tetapi FN meningkat dari 3 menjadi 49. Sementara itu, pada \textit{seed} 42 dan 44, perubahan FP justru berlawanan dengan hipotesis. Dengan demikian, hipotesis bahwa pembobotan kelas secara konsisten mengurangi \textit{false positive} belum terbukti. Perlu diperhatikan bahwa E5 menggunakan callback yang lebih longgar, sedangkan baseline menggunakan pengaturan callback dari kode penulis. Oleh karena itu, pengaruh pembobotan kelas belum dapat dipisahkan sepenuhnya dari perubahan callback.
 
 % ---------------------------------------------------------------------
 \section{Pembahasan}
@@ -233,7 +240,7 @@ Pada E4, hanya empat jumlah lapisan beku (0, 53, 100, 154) yang diuji dengan tig
   Mohd.\ Musyaffa A.\ A. & E2: augmentasi geometrik dan kecerahan, evaluasi 3 \textit{seed}, TTA \\
   Elfa Noviana Sari & \petunjuk{E3, ...} \\
   Memory Simanjuntak & E4: kedalaman \textit{fine-tuning} (4 konfigurasi $\times$ 3 \textit{seed}, 12 pelatihan), notebook E4, analisis hasil \\
-  Nama Anggota 5 & \petunjuk{E5, ...} \\
+  Juliani Leony Putri Melati Manalu & E5: pembobotan kelas (\textit{class weight}), penyesuaian \textit{patience} callback, evaluasi 3 \textit{seed}, dan analisis hasil \\
 \end{tabular}
 
 \section*{Kode dan Data}
