@@ -2,17 +2,17 @@
 
 | | |
 |---|---|
-| PIC | (isi nama), (isi NIM) |
+| PIC | Romualdus Hary Prabowo, 123140083 |
 | Notebook | [E1.ipynb](E1.ipynb) |
 | Hasil | [hasil/](hasil/) (disalin dari `MyDrive/hasil/E1/`) |
 
 ## Rancangan
 
-**Yang dilakukan baseline:** (isi pengaturan baseline yang akan diubah, mis. "augmentasi hanya zoom 0,1")
+**Yang dilakukan baseline:** (Menggunakan inputan citra dengan 3 channel RGB identik satu sama lain, dan normalisasi menggunakan mean & std ImageNet)
 
-**Perubahan:** (isi tepatnya apa yang diganti beserta nilai parameternya; satu hal saja)
+**Perubahan:** (Mengubah inputan citra menjadi 1 channel, dan normalisasi menggunakan mean & std dari dataset target. Dilakukan perhitungan mean & std terlebih dahulu pada dataset train)
 
-**Alasan / hipotesis:** (isi masalah di baseline yang ingin diperbaiki, metrik yang diharapkan naik, dan rujukannya)
+**Alasan / hipotesis:** (melakukan dua penyesuaian preprocessing. Pertama, mengubah input menjadi satu channel karena citra CXR merupakan citra grayscale, sehingga penggunaan tiga channel dengan informasi identik berpotensi menimbulkan redundansi. Kedua, saya menggunakan statistik mean dan standard deviation dari dataset target karena karakteristik distribusi citra CXR berbeda dengan ImageNet. Saya ingin menguji apakah penyesuaian representasi input dan normalisasi terhadap domain target dapat meningkatkan performa klasifikas)
 
 ## Cara menjalankan
 

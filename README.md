@@ -8,7 +8,7 @@ Tugas Besar **Pembelajaran Mendalam (IF25-40401)**, Teknik Informatika, Institut
 
 | No  | Nama                         | NIM       | Bagian |
 | --- | ---------------------------- | --------- | ------ |
-| 1   | (isi)                        | (isi)     | E1     |
+| 1   | Romualdus Hary Prabowo       | 123140083 | E1     |
 | 2   | Mohd.Musyaffa Alief Athallah | 123140184 | E2     |
 | 3   | Elfa Noviana Sari            | 123140066 | E3     |
 | 4   | Memory Simanjuntak           | 123140095 | E4     |
