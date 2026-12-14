@@ -1,0 +1,141 @@
+{
+  "pengaturan": {
+    "run_name": "cw_longgar",
+    "class_weight_dipakai": true,
+    "class_weight": {
+      "0": 1.9448173005219984,
+      "1": 0.6730322580645162
+    },
+    "callback_profile": "longgar",
+    "callback": {
+      "rlrop_patience": 2,
+      "es_patience": 5
+    },
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "data_latih_per_kelas": [
+      1341,
+      3875
+    ]
+  },
+  "per_seed": {
+    "42": {
+      "accuracy": 0.9471153846153846,
+      "precision": 0.9473684210526315,
+      "recall": 0.9692307692307692,
+      "f1": 0.9581749049429658,
+      "auc_label": 0.9397435897435898,
+      "auc_prob": 0.9852016217400833,
+      "tn": 213,
+      "fp": 21,
+      "fn": 12,
+      "tp": 378,
+      "seed": 42,
+      "best_epoch": 8,
+      "epochs_run": 13,
+      "val_loss_best": 0.2904004454612732,
+      "val_loss_reeval": 0.2904004454612732,
+      "train_acc_last": 0.9992331266403198
+    },
+    "43": {
+      "accuracy": 0.9134615384615384,
+      "precision": 0.9855491329479769,
+      "recall": 0.8743589743589744,
+      "f1": 0.9266304347826086,
+      "auc_label": 0.9264957264957265,
+      "auc_prob": 0.983377164146395,
+      "tn": 229,
+      "fp": 5,
+      "fn": 49,
+      "tp": 341,
+      "seed": 43,
+      "best_epoch": 6,
+      "epochs_run": 11,
+      "val_loss_best": 0.5176683664321899,
+      "val_loss_reeval": 0.5176683664321899,
+      "train_acc_last": 0.9988496899604797
+    },
+    "44": {
+      "accuracy": 0.9278846153846154,
+      "precision": 0.9156626506024096,
+      "recall": 0.9743589743589743,
+      "f1": 0.9440993788819876,
+      "auc_label": 0.9123931623931624,
+      "auc_prob": 0.980928117466579,
+      "tn": 199,
+      "fp": 35,
+      "fn": 10,
+      "tp": 380,
+      "seed": 44,
+      "best_epoch": 8,
+      "epochs_run": 13,
+      "val_loss_best": 0.37656494975090027,
+      "val_loss_reeval": 0.37656494975090027,
+      "train_acc_last": 0.9984662532806396
+    }
+  },
+  "rata_rata_std": {
+    "accuracy": {
+      "mean": 92.94871794871794,
+      "std": 1.688406050136655
+    },
+    "precision": {
+      "mean": 94.95267348676725,
+      "std": 3.4993197089612535
+    },
+    "recall": {
+      "mean": 93.93162393162395,
+      "std": 5.631304755565516
+    },
+    "f1": {
+      "mean": 94.29682395358539,
+      "std": 1.5802626572494038
+    },
+    "auc_prob": {
+      "mean": 98.31689677843525,
+      "std": 0.214434581814379
+    }
+  },
+  "pembanding_rata_rata_std": {
+    "Baseline (callback penulis, tanpa CW)": {
+      "accuracy": {
+        "mean": 92.73666666666666,
+        "std": 1.9288684074693487
+      },
+      "precision": {
+        "mean": 92.07000000000001,
+        "std": 3.9982621224727137
+      },
+      "recall": {
+        "mean": 96.92,
+        "std": 2.0372285095197378
+      },
+      "f1": {
+        "mean": 94.37,
+        "std": 1.3157127346043263
+      },
+      "auc_prob": {
+        "mean": 98.28000000000002,
+        "std": 0.5480875842417926
+      }
+    }
+  },
+  "selisih_vs_pembanding_poin": {
+    "Baseline (callback penulis, tanpa CW)": {
+      "accuracy": 0.2120512820512772,
+      "precision": 2.8826734867672457,
+      "recall": -2.9883760683760556,
+      "f1": -0.07317604641461628,
+      "auc_prob": 0.03689677843523498
+    }
+  },
+  "capaian_vs_paper_persen": {
+    "accuracy": 102.1077863876941,
+    "precision": 107.74160159624108,
+    "recall": 94.90918857393548,
+    "f1": 101.13344482366516
+  }
+}
