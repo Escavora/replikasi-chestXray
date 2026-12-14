@@ -50,9 +50,9 @@ Satu citra uji bernilai 0,16 poin. Selisih di bawah 1 poin (±6 citra) belum bol
 
 Capaian terhadap angka paper (akurasi 91,03%, Tabel 1 hlm. 6), dari rata-rata 3 seed: beku 0 = 102,0%; beku 53 = 101,8%; beku 100 = 98,3%; beku 154 = 94,5% (Mendekati).
 
-![Akurasi test vs jumlah layer dibekukan](hasil/akurasi_vs_freeze.png)
+![Akurasi test vs jumlah layer dibekukan](hasil/finetune_mobilenetv2/akurasi_vs_freeze.png)
 
-Kurva latih tiap run ada di `hasil/history_freeze*_seed*.csv`.
+Kurva latih tiap run ada di `hasil/history_freeze_seed.csv`.
 
 ## Analisis dan keterbatasan
 
