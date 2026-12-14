@@ -1,5 +1,5 @@
-% =====================================================================
-% Laporan Tugas Besar — Pembelajaran Mendalam (IF25-40401)
+﻿% =====================================================================
+% Laporan Tugas Besar â€” Pembelajaran Mendalam (IF25-40401)
 % Teknik Informatika, Institut Teknologi Sumatera
 % Replikasi Klasifikasi Pneumonia pada Chest X-ray (Ihongbe dkk., 2024)
 %
@@ -20,6 +20,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{flafter} % gambar/tabel tidak muncul sebelum posisinya di kode
 \usepackage{siunitx}
 \usepackage{xcolor}
@@ -36,17 +37,21 @@
 % Semua anggota satu institusi, jadi cukup satu blok afiliasi.
 % Angka superskrip menghubungkan nama dengan email.
 \author{
-\IEEEauthorblockN{Nama Anggota 1\textsuperscript{1},
+\IEEEauthorblockN{
+Romualdus Hary Prabowo\textsuperscript{1},
 Mohd.\ Musyaffa Alief Athallah\textsuperscript{2},
-Elfa Noviana Sari\textsuperscript{3}\\
+Elfa Noviana Sari\textsuperscript{3},\\
 Memory Simanjuntak\textsuperscript{4},
 Juliani Leony Putri Melati Manalu\textsuperscript{5}}
-\IEEEauthorblockA{Program Studi Teknik Informatika, Institut Teknologi Sumatera\\
-Jl.\ Terusan Ryacudu, Way Huwi, Jati Agung, Lampung Selatan 35365 INDONESIA\\
-\textsuperscript{1}email1@student.itera.ac.id,
-\textsuperscript{2}mohdmusyaffa.123140184@student.itera.ac.id,
+\IEEEauthorblockA{
+\textit{Program Studi Teknik Informatika, Fakultas Teknologi Industri}\\
+\textit{Institut Teknologi Sumatera}\\
+Lampung Selatan, Indonesia\\
+\small
+\textsuperscript{1}romualdus.123140083@student.itera.ac.id,\,
+\textsuperscript{2}mohd.123140184@student.itera.ac.id,\,
 \textsuperscript{3}elfa.123140066@student.itera.ac.id\\
-\textsuperscript{4}memory.123140095@student.itera.ac.id,
+\textsuperscript{4}memory.123140095@student.itera.ac.id,\,
 \textsuperscript{5}juliani.123140029@student.itera.ac.id}
 }
 
@@ -107,11 +112,11 @@ Konfigurasi ini diambil dari kode penulis karena sebagian besar detailnya tidak 
 \subsection{Eksperimen Modifikasi}
 Setiap eksperimen mengubah satu komponen baseline, sementara konfigurasi lainnya dipertahankan.
 
-\petunjuk{E1: apa yang diubah, rujukan, dan hipotesis.}
+\textit{E1: Masukan \textit{grayscale} satu kanal dan normalisasi statistik data latih.} Baseline memuat citra sebagai RGB tiga kanal dan menormalisasinya dengan \texttt{preprocess\_input} MobileNetV2 (rentang $[-1,1]$). Karena citra \textit{chest X-ray} secara intrinsik monokromatik, E1 menguji apakah representasi satu kanal mempertahankan informasi diskriminatif untuk klasifikasi pneumonia. Citra dimuat sebagai \textit{grayscale} ($224\times224\times1$) dan dinormalisasi dengan \textit{z-score} menggunakan mean dan standar deviasi data latih (122,99 dan 60,60 pada skala 0--255) untuk menghindari kebocoran informasi dari data uji. Bobot ImageNet tetap digunakan. Bobot lapisan \texttt{Conv1} diadaptasi dari $(3,3,3,32)$ menjadi $(3,3,1,32)$ dengan menjumlahkan filter pada sumbu kanal RGB. Hipotesisnya, kinerja E1 setara dengan baseline karena kanal warna tidak membawa informasi diagnostik utama.
 
 \textit{E2: Augmentasi Geometrik dan Kecerahan.} Baseline menunjukkan \textit{overfitting}: \textit{validation loss} naik dari 0,31 pada epoch ke-2 menjadi 0,70 pada epoch ke-5, sementara \textit{training accuracy} mencapai 99,5\,\%. Karena augmentasi data umum dipakai untuk mengurangi \textit{overfitting} \cite{shorten2019augmentation}, augmentasi \textit{zoom} pada data latih ditambah dengan rotasi, pergeseran, dan perubahan kecerahan dalam dua tingkat, yaitu E2a ringan ($5^{\circ}$, 0,05, $\pm 5\,\%$) dan E2b sedang ($10^{\circ}$, 0,1, $\pm 10\,\%$). \textit{Horizontal flip} tetap tidak dipakai karena memindahkan posisi jantung. Hipotesisnya, augmentasi yang lebih bervariasi mengurangi \textit{overfitting} dan \textit{false positive}, sehingga accuracy dan precision naik. Varian terbaik pada \textit{seed} 42 kemudian dievaluasi dengan tiga \textit{seed} (42, 43, dan 44) bersama baseline. Sebagai analisis tambahan, diuji pula \textit{test-time augmentation} (TTA), yaitu merata-ratakan probabilitas citra uji asli dan lima salinan yang diaugmentasi ringan (setara E2a).
 
-\textit{E3: Blok Squeeze-and-Excitation.} Eksperimen ini didasarkan pada temuan Fırat dan Üzen yang memperoleh peningkatan akurasi setelah menambahkan blok Squeeze-and-Excitation (SE) pada MobileNetV2 untuk deteksi pneumonia pada dataset yang sama \cite{firat2024msenet}. Blok SE merupakan mekanisme \textit{channel attention} yang mempelajari bobot untuk setiap kanal peta fitur, sehingga kanal yang informatif diperkuat dan kanal yang kurang relevan diredam. Satu blok SE dengan rasio reduksi 16 disisipkan di antara keluaran MobileNetV2 ($7 \times 7 \times 1280$) dan \textit{head}, dengan tambahan 206.160 parameter. Modifikasi ini diharapkan meningkatkan accuracy dan F1 terhadap baseline. Karena hasil satu kali pelatihan tidak stabil, model dilatih dengan tiga \textit{seed} (42, 43, dan 44), kemudian prediksinya digabungkan melalui ensemble berbasis rata-rata probabilitas softmax. Sebagai varian tambahan, model SE juga dilatih satu kali dengan \textit{seed} 42 menggunakan 92 dari 159 lapisan beku. Jumlah ini dipilih agar porsi pembekuannya sama dengan kode penulis, yaitu 53 dari 91 lapisan MobileNetV1 atau sekitar 58\,\%.
+\textit{E3: Blok Squeeze-and-Excitation.} Eksperimen ini didasarkan pada temuan FÄ±rat dan Ãœzen yang memperoleh peningkatan akurasi setelah menambahkan blok Squeeze-and-Excitation (SE) pada MobileNetV2 untuk deteksi pneumonia pada dataset yang sama \cite{firat2024msenet}. Blok SE merupakan mekanisme \textit{channel attention} yang mempelajari bobot untuk setiap kanal peta fitur, sehingga kanal yang informatif diperkuat dan kanal yang kurang relevan diredam. Satu blok SE dengan rasio reduksi 16 disisipkan di antara keluaran MobileNetV2 ($7 \times 7 \times 1280$) dan \textit{head}, dengan tambahan 206.160 parameter. Modifikasi ini diharapkan meningkatkan accuracy dan F1 terhadap baseline. Karena hasil satu kali pelatihan tidak stabil, model dilatih dengan tiga \textit{seed} (42, 43, dan 44), kemudian prediksinya digabungkan melalui ensemble berbasis rata-rata probabilitas softmax. Sebagai varian tambahan, model SE juga dilatih satu kali dengan \textit{seed} 42 menggunakan 92 dari 159 lapisan beku. Jumlah ini dipilih agar porsi pembekuannya sama dengan kode penulis, yaitu 53 dari 91 lapisan MobileNetV1 atau sekitar 58\,\%.
 
 \textit{E4: Kedalaman Fine-tuning.} Baseline membekukan 53 lapisan pertama, angka yang diwarisi dari kode penulis untuk MobileNetV1, sedangkan paper hanya menyebut bahwa model pralatih di-\textit{fine-tune} tanpa menyebut jumlah lapisan yang dibekukan \cite{ihongbe2024xai}. Pada MobileNetV2, angka itu setara sekitar 33\,\% jumlah lapisan tetapi hanya memangkas 2,2\,\% parameter terlatih (2.552.322 menjadi 2.496.834), karena lapisan awal jaringan berukuran kecil. Lapisan yang lebih dalam semakin spesifik terhadap tugas asalnya sehingga kurang dapat dipindahkan ke tugas lain \cite{yosinski2014transferable}, dan pada citra medis, baik \textit{fine-tuning} dangkal (hanya lapisan akhir) maupun dalam (seluruh lapisan) belum tentu optimal untuk setiap aplikasi \cite{tajbakhsh2016fine}. Karena itu jumlah lapisan beku diubah menjadi 0, 100, dan 154 (seluruh lapisan dasar, sehingga hanya \textit{head} dengan 328.450 parameter yang dilatih), lalu dibandingkan dengan baseline 53 lapisan (parameter terlatih 2.552.322, 2.189.890, dan 328.450 untuk ketiganya). Hipotesisnya, 0 dan 53 lapisan beku setara karena selisih parameternya kecil, sedangkan pembekuan yang lebih dalam (100 dan 154) menurunkan kinerja karena fitur ImageNet tidak cukup menyesuaikan diri dengan citra X-ray. Tiap konfigurasi dilatih dengan tiga \textit{seed} (42, 43, dan 44), sehingga terdapat 12 kali pelatihan.
 
@@ -159,7 +164,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
     \midrule
     Paper \cite{ihongbe2024xai} & 91,03 & 88,13 & 98,97 & 93,24 & -- & -- \\
     Baseline & 94,55 & 95,18 & 96,15 & 95,66 & 98,70 & 102,6 \\
-    E1 & 00,00 & 00,00 & 00,00 & 00,00 & 00,00 & 00,0 \\
+    E1 & 91,99 & 89,53 & 98,72 & 93,90 & 97,98 & 100,7 \\
     E2 (E2b) & 93,59 & 92,07 & 98,21 & 95,04 & 98,58 & 101,9 \\
     E3 & 94,71 & 94,29 & 97,44 & 95,84 & 98,50 & 102,8 \\
     E3 (92 beku) & 93,75 & 92,70 & 97,69 & 95,13 & 98,11 & 102,0 \\
@@ -195,7 +200,7 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
 
 \subsection{Hasil Eksperimen E1--E5}
 
-\petunjuk{E1: hasil dibanding baseline, bukti kurva/metrik, dan status hipotesis.}
+\textit{E1: Masukan \textit{grayscale} satu kanal dan normalisasi statistik data latih.} Pada \textit{seed} 42, E1 memperoleh \textit{accuracy} 91,99\,\% (574/624), \textit{precision} 89,53\,\%, \textit{recall} 98,72\,\%, dan F1 93,90\,\% (AUC probabilitas 97,98\,\%), seperti ditunjukkan pada Tabel~\ref{tab:hasil}. Dibanding baseline, \textit{accuracy} turun $-2{,}56$ poin, \textit{precision} turun $-5{,}65$ poin, dan F1 turun $-1{,}76$ poin, sedangkan \textit{recall} naik $+2{,}57$ poin. \textit{Confusion matrix} menunjukkan 385 TP, 189 TN, 45 FP, dan 5 FN. Pola ini mengindikasikan pergeseran keputusan ke kelas PNEUMONIA, yaitu model menjadi lebih sensitif tetapi kurang spesifik. Dengan demikian, hipotesis kesetaraan kinerja tidak terbukti karena E1 tidak melampaui baseline pada metrik keseluruhan.
 
 \textit{E2: Augmentasi Geometrik dan Kecerahan.} Pada \textit{seed} 42, E2b dipilih sebagai varian terbaik karena F1-nya lebih tinggi daripada E2a (95,04\,\% berbanding 94,75\,\%). E2b memperoleh \textit{accuracy} 93,59\,\% (584/624), \textit{precision} 92,07\,\%, \textit{recall} 98,21\,\%, dan F1 95,04\,\% (Tabel~\ref{tab:hasil}), berselisih $-0{,}96$ poin \textit{accuracy} dan $-0{,}62$ poin F1 terhadap baseline. \textit{False negative} turun dari 15 menjadi 7, tetapi \textit{false positive} naik dari 19 menjadi 33. Pada tiga \textit{seed}, E2b memperoleh \textit{accuracy} $88{,}84 \pm 7{,}42\,\%$ dan F1 $90{,}27 \pm 7{,}51\,\%$, lebih rendah dan jauh kurang stabil daripada baseline ($92{,}74 \pm 1{,}93\,\%$ dan $94{,}37 \pm 1{,}32\,\%$), sehingga hipotesis tidak terbukti. Riwayat pelatihan menunjukkan penyebabnya (Gambar~\ref{fig:e2}): pada \textit{seed} 43 dan 44, \textit{validation loss} melonjak di epoch awal sehingga \textit{early stopping} menghentikan pelatihan di epoch ke-5 dan ke-4 dengan bobot epoch ke-2 (\textit{val loss} 1,41) dan ke-1 (0,75), sedangkan \textit{seed} 42 berlanjut hingga epoch terbaik ke-10 (0,24). Augmentasi ini juga tidak mencegah \textit{overfitting} karena \textit{training accuracy} \textit{seed} 42 tetap mencapai 99,6\,\%. TTA justru menurunkan \textit{accuracy} E2b \textit{seed} 42 menjadi 85,26\,\% dengan 92 \textit{false positive}.
 
@@ -215,38 +220,31 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
 
 % ---------------------------------------------------------------------
 \section{Pembahasan}
-\petunjuk{Bagian terpenting. Jangan hanya mengulang angka: jelaskan \emph{mengapa}. Apakah baseline berhasil direproduksi dan apa penyebab selisihnya? Modifikasi mana yang berpengaruh dan mana yang tidak? Apakah selisih antar-eksperimen lebih besar daripada variasi antar-seed? Setiap penjelasan selisih harus didukung bukti (kurva latih, variasi antar-seed, perbedaan konfigurasi dengan paper), bukan dugaan.}
-
-% --- E4 (Memory) ---
-Hasil E4 menunjukkan bahwa angka 53 lapisan beku dari MobileNetV1 tidak perlu diubah untuk MobileNetV2: 0 dan 53 lapisan beku setara, sedangkan pembekuan lebih dalam menurunkan spesifisitas dari 90,60\,\% menjadi 65,81\,\% pada 154 lapisan beku. Profil konfigurasi ini (\textit{recall} 98,21\,\%, \textit{precision} 82,74\,\%) mirip profil paper (\textit{recall} 98,97\,\%, \textit{precision} 88,13\,\%). Karena paper tidak menyebut jumlah lapisan yang dibekukan, kemiripan ini hanyalah pola, bukan bukti bahwa penulis membekukan lebih banyak lapisan.
-% --- akhir E4 ---
-
-% ---------------------------------------------------------------------
+Hasil terbaik pada rangkaian eksperimen ini diperoleh pada E5 (pembobotan kelas, \textit{seed} 42, \textit{epoch} terbaik 8 dari 13) dengan \textit{accuracy} 94,71\,\%, \textit{precision} 94,74\,\%, \textit{recall} 96,92\,\%, F1 95,82\,\%, dan AUC 98,52\,\% (FP 21, FN 12). Dibandingkan dengan paper acuan (91,03\,\% \textit{accuracy}, 88,13\,\% \textit{precision}, 98,97\,\% \textit{recall}, 93,24\,\% F1), konfigurasi ini unggul pada \textit{accuracy} (+3,68 poin), \textit{precision} (+6,61 poin), dan F1 (+2,58 poin), dengan \textit{recall} yang sedikit lebih rendah ($-2{,}05$ poin) namun tetap tinggi. Dibandingkan dengan baseline reproduksi (94,55\,\% \textit{accuracy}, 95,18\,\% \textit{precision}, 96,15\,\% \textit{recall}, 95,66\,\% F1, AUC 98,70\,\%), selisihnya sangat kecil (+0,16 poin \textit{accuracy}, $-0{,}44$ poin \textit{precision}, +0,77 poin \textit{recall}, +0,16 poin F1, $-0{,}18$ poin AUC) dan setara dengan perbedaan hanya beberapa citra uji, sehingga E5 \textit{seed} 42 lebih tepat dipandang setara dengan baseline daripada sebagai peningkatan yang konsisten. Temuan ini juga sejalan dengan hasil E5 rata-rata tiga \textit{seed} pada Tabel~\ref{tab:hasil} yang tetap berada pada rentang baseline, yang mengindikasikan bahwa pembobotan kelas menyeimbangkan kesalahan antarkelas tetapi tidak mengubah kinerja keseluruhan secara bermakna.
 \section{Keterbatasan}
 \petunjuk{Keterbatasan penelitian (test set dipakai juga sebagai validasi, pergeseran distribusi dan satu dataset, evaluasi utama satu seed, perbedaan pembekuan layer kode penulis, serta keterbatasan khusus eksperimen E1--E5).}
 
 % --- E4 (Memory) ---
-Pada E4, hanya empat jumlah lapisan beku (0, 53, 100, 154) yang diuji dengan tiga \textit{seed}, sehingga simpangan baku hanyalah perkiraan kasar dan titik optimum di antara nilai tersebut tidak diketahui. \textit{Learning rate} dan hiperparameter lain dipertahankan pada nilai baseline, sehingga efek jumlah lapisan beku tidak dipisahkan dari kemungkinan \textit{learning rate} yang terlalu besar untuk lapisan yang ikut dilatih. Pada \textit{seed} yang sama, baseline dan konfigurasi 53 lapisan beku di E4 berselisih hingga 2,24 poin \textit{accuracy} (90,71\,\% berbanding 92,95\,\% pada \textit{seed} 43), kemungkinan karena ketidakpastian numerik GPU dan \textit{seed} pada generator data, sehingga selisih sekecil itu tidak dapat dianggap sebagai efek konfigurasi.
-% --- akhir E4 ---
-
-% ---------------------------------------------------------------------
+Pada E4, hanya empat jumlah lapisan beku (0, 53, 100, 154) yang diuji dengan tiga \textit{seed}, sehingga simpangan baku hanyalah perkiraan kasar dan titik optimum di antara nilai tersebut tidak diketahui. \textit{Learning rate} dan hiperparameter lain dipertahankan pada nilai baseline, sehingga efek jumlah lapisan beku tidak dipisahkan dari kemungkinan \textit{learning rate} yang terlalu besar untuk lapisan yang ikut dilatih. Pada \textit{seed} yang sama, baseline dihitung ulang dengan akurasi 89,74\% dan 93,11\% (rata-rata 92,47\%) dibanding 90,71\% dan 92,95\% (rata-rata 92,74\%) yang dipakai di Tabel~\ref{tab:hasil}, selisih 0,21--0,97 poin yang tidak mengubah simpulan.
 \section{Kesimpulan}
 \petunjuk{3--5 kalimat yang menjawab tujuan studi, dengan angka.}
 
 % ---------------------------------------------------------------------
 \section*{Kontribusi Anggota}
-\begin{tabular}{@{}lp{0.55\linewidth}@{}}
-  Nama Anggota 1 & \petunjuk{E1, ...} \\
+\begin{tabular}{@{}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.60\linewidth}@{}}
+  Romualdus Hary Prabowo & E1: masukan \textit{grayscale} 1 kanal dan normalisasi \textit{z-score} data latih, analisis hasil \\
   Mohd.\ Musyaffa A.\ A. & E2: augmentasi geometrik dan kecerahan, evaluasi 3 \textit{seed}, TTA \\
-  Elfa Noviana Sari & \petunjuk{E3, ...} \\
+  Elfa Noviana Sari & E3: blok \textit{Squeeze-and-Excitation}, evaluasi 3 \textit{seed} dan ensemble, analisis hasil \\
   Memory Simanjuntak & E4: kedalaman \textit{fine-tuning} (4 konfigurasi $\times$ 3 \textit{seed}, 12 pelatihan), notebook E4, analisis hasil \\
-  Juliani Leony Putri Melati Manalu & E5: pembobotan kelas (\textit{class weight}), penyesuaian \textit{patience} callback, evaluasi 3 \textit{seed}, dan analisis hasil \\
+  Juliani Leony Putri Melati Manalu & E5: pembobotan kelas (\textit{class weight}), penyesuaian \textit{patience} callback, evaluasi 3 \textit{seed}, analisis hasil \\
 \end{tabular}
 
 \section*{Kode dan Data}
-Kode, notebook beserta output, dan seluruh hasil run tersedia di \url{https://github.com/Escavora/replikasi-chestXray} (tag \texttt{v1.0}). Pemetaan persamaan dan bagian paper ke kode ada di \texttt{PAPER\_TO\_CODE.md}. Video penjelasan: \petunjuk{tautan YouTube}.
+Kode, notebook beserta output, dan seluruh hasil run tersedia di \url{https://github.com/Escavora/replikasi-chestXray} (tag \texttt{v1.0}). Pemetaan persamaan dan bagian paper ke kode ada di \texttt{PAPER\_TO\_CODE.md}.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
 \end{document}
+
+
