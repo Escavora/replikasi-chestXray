@@ -1,6 +1,6 @@
 ## Hasil
 
-Test set 624 citra, seed 42, satu kali pelatihan[cite: 2].
+Test set 624 citra, seed 42, satu kali pelatihan.
 
 | Model | Accuracy | Precision | Recall | F1 |
 | :--- | :---: | :---: | :---: | :---: |
@@ -8,21 +8,24 @@ Test set 624 citra, seed 42, satu kali pelatihan[cite: 2].
 | E1 | 91,99% | 89,53% | 98,72% | 93,90% |
 | Selisih | -2,56% | -5,65% | +2,57% | -1,76% |
 
-Satu citra uji bernilai 0,16 poin. Selisih di bawah 1 poin (±6 citra) belum boleh disebut perbaikan[cite: 2].
+Satu citra uji bernilai 0,16 poin. Selisih di bawah 1 poin (±6 citra) belum boleh disebut perbaikan.
 
 ### Metrik Tambahan & Confusion Matrix (E1)
 
-* **AUC (Label):** `0.8974358974358975` (`89,74%`)[cite: 1]
-* **AUC (Prob):** `0.9797939951786105` (`97,98%`)[cite: 1]
-* **True Positive (TP):** 385[cite: 1]
-* **True Negative (TN):** 189[cite: 1]
-* **False Positive (FP):** 45[cite: 1]
-* **False Negative (FN):** 5[cite: 1]
-* **Total Sampel Uji:** 624 ($385 + 189 + 45 + 5$)[cite: 1, 2]
+* **AUC (Label):** `0.8974358974358975` (`89,74%`)
+* **AUC (Prob):** `0.9797939951786105` (`97,98%`)
+* **True Positive (TP):** 385
+* **True Negative (TN):** 189
+* **False Positive (FP):** 45
+* **False Negative (FN):** 5
+* **Total Sampel Uji:** 624 ($385 + 189 + 45 + 5$)
 
 ## Analisis dan keterbatasan
 
-* **Status Hipotesis:** Berdasarkan hasil evaluasi pada 624 citra uji, **E1 belum menunjukkan perbaikan keseluruhan** dibandingkan Baseline. Meskipun **Recall** naik sebesar **+2,57 poin** (±16 citra, melampaui ambang 1 poin), **Accuracy** turun **-2,56 poin** (±16 citra), **Precision** turun **-5,65 poin** (±35 citra), dan **F1-score** turun **-1,76 poin** (±11 citra)[cite: 1, 2].
-* **Dugaan Penyebab:** Model E1 cenderung lebih agresif memprediksi kelas positif sehingga menghasilkan **TP tinggi (385)** dan **FN sangat rendah (5)**, namun dibarengi lonjakan **FP (45)** yang menurunkan Precision dan keseluruhan F1/Accuracy[cite: 1, 2]. Tingginya `auc_prob` (`0.9798`) dibanding `auc_label` (`0.8974`) juga mengindikasikan pemilihan *threshold* klasifikasi atau kalibrasi probabilitas pada E1 masih dapat dioptimalkan[cite: 1].
-* **Kurva Latih:** *(Lampirkan grafik/catatan kurva loss dan metrik pelatihan E1 vs Baseline di sini)*[cite: 2].
-* **Keterbatasan Eksperimen:** Evaluasi ini hanya dilakukan pada **satu kali pelatihan (`seed 42`)** pada **satu test set (624 citra)**, sehingga variansi antar-*seed* atau *split* data belum terukur[cite: 2]. Selain itu, analisis *threshold* tuning dan *error analysis* pada 45 kasus *false positive* belum dilakukan secara mendalam[cite: 1, 2].
+* **Status Hipotesis:** Berdasarkan hasil evaluasi pada 624 citra uji, **E1 belum menunjukkan perbaikan keseluruhan** dibandingkan Baseline. Meskipun **Recall** naik sebesar **+2,57 poin** (±16 citra, melampaui ambang 1 poin), **Accuracy** turun **-2,56 poin** (±16 citra), **Precision** turun **-5,65 poin** (±35 citra), dan **F1-score** turun **-1,76 poin** (±11 citra).
+* **Dugaan Penyebab:** Model E1 cenderung lebih agresif memprediksi kelas positif sehingga menghasilkan **TP tinggi (385)** dan **FN sangat rendah (5)**, namun dibarengi lonjakan **FP (45)** yang menurunkan Precision dan keseluruhan F1/Accuracy. Tingginya `auc_prob` (`0.9798`) dibanding `auc_label` (`0.8974`) juga mengindikasikan pemilihan *threshold* klasifikasi atau kalibrasi probabilitas pada E1 masih dapat dioptimalkan.
+* **Kurva Latih:** *Validation loss* terendah E1 adalah 0,34 pada epoch ke-19 dari 20, sedangkan baseline mencapai 0,31 pada epoch ke-2 dari 5. *Training accuracy* E1 mencapai 99,6%, sedangkan *validation accuracy* tertinggi 93,3% pada epoch ke-7.
+
+  ![Kurva loss dan accuracy latih dan validasi E1](hasil/kurva_latih.png)
+
+* **Keterbatasan Eksperimen:** Evaluasi ini hanya dilakukan pada **satu kali pelatihan (`seed 42`)** pada **satu test set (624 citra)**, sehingga variansi antar-*seed* atau *split* data belum terukur. Selain itu, analisis *threshold* tuning dan *error analysis* pada 45 kasus *false positive* belum dilakukan secara mendalam.
