@@ -22,7 +22,7 @@ Satu citra uji bernilai 0,16 poin. Selisih di bawah 1 poin (±6 citra) belum bol
 
 ## Analisis dan keterbatasan
 
-* **Status Hipotesis:** Berdasarkan hasil evaluasi pada 624 citra uji, **E1 belum menunjukkan perbaikan keseluruhan** dibandingkan Baseline. Meskipun **Recall** naik sebesar **+2,57 poin** (±16 citra, melampaui ambang 1 poin), **Accuracy** turun **-2,56 poin** (±16 citra), **Precision** turun **-5,65 poin** (±35 citra), dan **F1-score** turun **-1,76 poin** (±11 citra).
+* **Status Hipotesis:** Berdasarkan hasil evaluasi pada 624 citra uji, **E1 belum menunjukkan perbaikan keseluruhan** dibandingkan Baseline. Meskipun **Recall** naik sebesar **+2,57 poin** (10 citra, FN turun dari 15 ke 5), **Accuracy** turun **-2,56 poin** (16 citra), **Precision** turun **-5,65 poin** (FP naik 26 citra, dari 19 ke 45), dan **F1-score** turun **-1,76 poin**.
 * **Dugaan Penyebab:** Model E1 cenderung lebih agresif memprediksi kelas positif sehingga menghasilkan **TP tinggi (385)** dan **FN sangat rendah (5)**, namun dibarengi lonjakan **FP (45)** yang menurunkan Precision dan keseluruhan F1/Accuracy. Tingginya `auc_prob` (`0.9798`) dibanding `auc_label` (`0.8974`) juga mengindikasikan pemilihan *threshold* klasifikasi atau kalibrasi probabilitas pada E1 masih dapat dioptimalkan.
 * **Kurva Latih:** *Validation loss* terendah E1 adalah 0,34 pada epoch ke-19 dari 20, sedangkan baseline mencapai 0,31 pada epoch ke-2 dari 5. *Training accuracy* E1 mencapai 99,6%, sedangkan *validation accuracy* tertinggi 93,3% pada epoch ke-7.
 
