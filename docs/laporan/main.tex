@@ -58,7 +58,7 @@ Lampung Selatan, Indonesia\\
 \maketitle
 
 \begin{abstract}
-\petunjuk{150--200 kata. Tuliskan: masalah (deteksi pneumonia dari chest X-ray), paper yang direproduksi (tanpa sitasi, abstrak IEEE tidak memuat referensi), data, apa yang dilakukan (reproduksi baseline MobileNetV2 dan lima eksperimen modifikasi E1--E5), temuan utama dengan angka (accuracy dan F1 baseline terhadap target paper, eksperimen terbaik), dan satu kalimat kesimpulan.}
+Penelitian ini mereplikasi model klasifikasi pneumonia pada citra \textit{chest X-ray} berdasarkan studi Ihongbe dkk. (2024) dan mengevaluasi lima eksperimen modifikasi terhadap model MobileNetV2. Dataset \textit{chest X-ray} pediatrik versi Kaggle terdiri atas 5.856 citra, dengan 5.216 citra untuk pelatihan dan 624 citra untuk validasi sekaligus pengujian. Reproduksi baseline menghasilkan \textit{accuracy} 94,55\% dan F1 95,66\%, lebih tinggi dibandingkan hasil paper acuan, yaitu 91,03\% dan 93,24\%. Lima eksperimen modifikasi meliputi penggunaan citra \textit{grayscale} dan normalisasi statistik, augmentasi geometrik dan kecerahan, penambahan blok \textit{Squeeze-and-Excitation} (SE), variasi jumlah lapisan yang dibekukan saat \textit{fine-tuning}, serta pembobotan kelas dengan penyesuaian \textit{callback}. Hasil E3 \textit{ensemble} memperoleh F1 sebesar 95,84\%, sedangkan E5 pada \textit{seed} 42 memperoleh \textit{accuracy} 94,71\%, \textit{precision} 94,74\%, \textit{recall} 96,92\%, dan F1 95,82\%. Meskipun hasil E5 pada \textit{seed} 42 mendekati baseline, rata-rata tiga \textit{seed} menghasilkan F1 94,30\%, sedikit lebih rendah dibandingkan baseline sebesar 94,37\%. Hasil tersebut menunjukkan bahwa kinerja modifikasi perlu dinilai berdasarkan keseluruhan pengujian, bukan hanya satu \textit{seed}.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -173,27 +173,28 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
     E4 (beku 100) & 89,48 & 88,06 & 96,75 & 92,07 & 96,07 & 98,7 \\
     E4 (beku 154) & 86,06 & 82,74 & 98,21 & 89,80 & 96,23 & 96,3 \\
     E5 (3 seed) & 92,95 & 94,95 & 93,93 & 94,30 & 98,32 & 101,1 \\
+    \textbf{E5 (seed 42)} & \textbf{94,71} & \textbf{94,74} & \textbf{96,92} & \textbf{95,82} & \textbf{98,52} & \textbf{102,8} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{e2_kurva_3seed}
+  \includegraphics[width=0.60\textwidth]{e2_kurva_3seed}
   \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E2b (augmentasi sedang) pada tiga \textit{seed}: \textit{seed} 43 dan 44 berhenti dini di epoch ke-5 dan ke-4 saat \textit{loss} masih tinggi, sedangkan \textit{seed} 42 berlanjut hingga epoch terbaik ke-10.}
   \label{fig:e2}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{e3_kurva_3seed}
+  \includegraphics[width=0.60\textwidth]{e3_kurva_3seed}
   \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E3 (MobileNetV2 + blok SE) pada tiga \textit{seed}: \textit{seed} 42 berhenti dini di epoch ke-4 akibat lonjakan \textit{loss} pada epoch ke-2, sedangkan \textit{seed} 43 dan 44 pulih hingga epoch terbaik ke-5.}
   \label{fig:e3}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.88\textwidth]{e5_kurva_3seed}
+  \includegraphics[width=0.60\textwidth]{e5_kurva_3seed}
   \caption{Kurva \textit{validation loss} dan \textit{validation accuracy} E5 (MobileNetV2 + \textit{class weight}) pada tiga \textit{seed}: ketiga \textit{seed} menunjukkan fluktuasi \textit{validation loss} pada awal pelatihan meskipun \textit{patience} callback diperbesar, dengan titik \textit{validation loss} terendah masing-masing pada epoch ke-8, ke-6, dan ke-8 untuk \textit{seed} 42, 43, dan 44.}
   \label{fig:e5}
 \end{figure*}
@@ -221,13 +222,12 @@ Lintasan optimasi pada Gambar~\ref{fig:baseline}(a) menunjukkan konvergensi dini
 % ---------------------------------------------------------------------
 \section{Pembahasan}
 Hasil terbaik pada rangkaian eksperimen ini diperoleh pada E5 (pembobotan kelas, \textit{seed} 42, \textit{epoch} terbaik 8 dari 13) dengan \textit{accuracy} 94,71\,\%, \textit{precision} 94,74\,\%, \textit{recall} 96,92\,\%, F1 95,82\,\%, dan AUC 98,52\,\% (FP 21, FN 12). Dibandingkan dengan paper acuan (91,03\,\% \textit{accuracy}, 88,13\,\% \textit{precision}, 98,97\,\% \textit{recall}, 93,24\,\% F1), konfigurasi ini unggul pada \textit{accuracy} (+3,68 poin), \textit{precision} (+6,61 poin), dan F1 (+2,58 poin), dengan \textit{recall} yang sedikit lebih rendah ($-2{,}05$ poin) namun tetap tinggi. Dibandingkan dengan baseline reproduksi (94,55\,\% \textit{accuracy}, 95,18\,\% \textit{precision}, 96,15\,\% \textit{recall}, 95,66\,\% F1, AUC 98,70\,\%), selisihnya sangat kecil (+0,16 poin \textit{accuracy}, $-0{,}44$ poin \textit{precision}, +0,77 poin \textit{recall}, +0,16 poin F1, $-0{,}18$ poin AUC) dan setara dengan perbedaan hanya beberapa citra uji, sehingga E5 \textit{seed} 42 lebih tepat dipandang setara dengan baseline daripada sebagai peningkatan yang konsisten. Temuan ini juga sejalan dengan hasil E5 rata-rata tiga \textit{seed} pada Tabel~\ref{tab:hasil} yang tetap berada pada rentang baseline, yang mengindikasikan bahwa pembobotan kelas menyeimbangkan kesalahan antarkelas tetapi tidak mengubah kinerja keseluruhan secara bermakna.
-\section{Keterbatasan}
-\petunjuk{Keterbatasan penelitian (test set dipakai juga sebagai validasi, pergeseran distribusi dan satu dataset, evaluasi utama satu seed, perbedaan pembekuan layer kode penulis, serta keterbatasan khusus eksperimen E1--E5).}
 
-% --- E4 (Memory) ---
-Pada E4, hanya empat jumlah lapisan beku (0, 53, 100, 154) yang diuji dengan tiga \textit{seed}, sehingga simpangan baku hanyalah perkiraan kasar dan titik optimum di antara nilai tersebut tidak diketahui. \textit{Learning rate} dan hiperparameter lain dipertahankan pada nilai baseline, sehingga efek jumlah lapisan beku tidak dipisahkan dari kemungkinan \textit{learning rate} yang terlalu besar untuk lapisan yang ikut dilatih. Pada \textit{seed} yang sama, baseline dihitung ulang dengan akurasi 89,74\% dan 93,11\% (rata-rata 92,47\%) dibanding 90,71\% dan 92,95\% (rata-rata 92,74\%) yang dipakai di Tabel~\ref{tab:hasil}, selisih 0,21--0,97 poin yang tidak mengubah simpulan.
+\section{Keterbatasan}
+Penelitian ini memiliki beberapa keterbatasan yang perlu diperhatikan dalam menginterpretasikan hasil. Pertama, eksperimen hanya menggunakan satu dataset chest X-ray pediatrik dengan satu pembagian data, sehingga kemampuan generalisasi model terhadap dataset, populasi, dan kondisi pencitraan yang berbeda belum dapat dipastikan. Selain itu, folder \texttt{test} digunakan sebagai data validasi sekaligus pengujian mengikuti kode penulis. Akibatnya, pemilihan epoch terbaik, penurunan \textit{learning rate}, dan penghentian pelatihan turut dipengaruhi oleh data yang digunakan untuk evaluasi akhir. Validasi pada setiap epoch juga hanya menggunakan 608 dari 624 citra, sedangkan evaluasi akhir menggunakan seluruh citra uji. Distribusi kelas NORMAL pada data latih (25,7\%) dan data uji (37,5\%) juga berbeda. Kedua, jumlah pengulangan belum seragam pada seluruh eksperimen; beberapa hasil utama menggunakan satu \textit{seed}, sedangkan eksperimen lainnya menggunakan tiga \textit{seed}. Jumlah pengulangan tersebut masih terbatas untuk menggambarkan variasi kinerja model secara menyeluruh. Ketiga, terdapat perbedaan antara paper yang menyebut MobileNetV2 dan kode penulis yang menggunakan MobileNetV1, sehingga reproduksi tidak sepenuhnya identik dengan implementasi asli. Pada E4, jumlah lapisan beku yang diuji terbatas pada empat konfigurasi. Sementara itu, E5 mengubah pembobotan kelas dan pengaturan \textit{patience} callback secara bersamaan tanpa pengujian kontrol yang dapat memisahkan pengaruh keduanya. Oleh karena itu, hasil penelitian perlu dipahami dengan mempertimbangkan batasan dataset, protokol evaluasi, dan rancangan eksperimen tersebut.
+
 \section{Kesimpulan}
-\petunjuk{3--5 kalimat yang menjawab tujuan studi, dengan angka.}
+Penelitian ini berhasil mereproduksi model MobileNetV2 untuk klasifikasi pneumonia pada citra \textit{chest X-ray} dengan \textit{accuracy} 94,55\,\% dan F1 95,66\,\%, lebih tinggi dibandingkan hasil paper acuan, yaitu 91,03\,\% dan 93,24\,\%. Dari eksperimen modifikasi yang dilakukan, E3 melalui penggabungan prediksi tiga model (\textit{ensemble}) menghasilkan F1 tertinggi sebesar 95,84\,\% dengan \textit{accuracy} 94,71\,\%. Pada E4, pembekuan 0 dan 53 lapisan memberikan hasil yang relatif setara, sedangkan pembekuan 100 dan 154 lapisan cenderung menurunkan kinerja model. Sementara itu, E5 pada \textit{seed} 42 memperoleh \textit{accuracy} 94,71\,\% dan F1 95,82\,\%, dengan hasil yang mendekati baseline. Namun, rata-rata tiga \textit{seed} E5 menghasilkan F1 94,30\,\%, sedikit lebih rendah dibandingkan rata-rata baseline sebesar 94,37\,\%. Temuan E5 menunjukkan bahwa perubahan pembobotan kelas dan pengaturan \textit{patience} \textit{callback} memberikan perubahan pada distribusi kesalahan antarkelas, tetapi belum menghasilkan peningkatan kinerja keseluruhan yang berarti. Secara keseluruhan, penelitian ini menunjukkan bahwa strategi modifikasi, khususnya penggunaan \textit{ensemble} pada E3, berpotensi meningkatkan hasil klasifikasi, sedangkan evaluasi beberapa \textit{seed} tetap diperlukan untuk menilai kestabilan kinerja model.
 
 % ---------------------------------------------------------------------
 \section*{Kontribusi Anggota}
