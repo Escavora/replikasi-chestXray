@@ -23,6 +23,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `2026-12-11 10:46 WIB` — Self-contained Colab notebook for the MobileNetV2 baseline, the first notebook that runs end to end without the `src/` pipeline (7b535e7, @Elfanovianaa)
 - `2026-12-08 01:46 WIB` — Run notebooks for the baselines, each experiment, and XAI, with automatic code update and dataset setup on Colab or Kaggle (f616cda, @Escavora)
 - `2026-12-14 11:29 WIB` — E5 experimental results added in `eksperimen/E5/hasil/`, including training curves, confusion matrix, and supporting result files (21b7a59, @juliani23)
+- `2026-12-14 18:57 WIB` — E5 training curve figure for three-seed evaluation added to `docs/laporan/gambar/` for inclusion in the project report (cffec0c, @juliani23)
 
 ### Changed
 
@@ -33,6 +34,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `2026-12-11 10:59 WIB` — README and PAPER_TO_CODE describe the notebook-based baseline (e084c74, @Elfanovianaa)
 - `2026-12-14 11:29 WIB` — E5 README updated with experiment results and visualization references (67e1463, @juliani23)
 - `2026-12-14 11:30 WIB` — E5 notebook updated with the latest experiment implementation and documentation (178c3e3, @juliani23)
+- `2026-12-14 18:57 WIB` — E5 experiment documentation updated in `eksperimen/E5/README.md`, including experimental results, training curves, and confusion matrix visualization (cffec0c, @juliani23)
+- `2026-12-14 18:57 WIB` — Project report updated in `docs/laporan/`: E5 experimental results and training curve incorporated into the report; LaTeX source and compiled PDF updated (cffec0c, @juliani23)
+- `2026-12-14 18:57 WIB` — Main repository README updated to reflect the latest project documentation (cffec0c, @juliani23)
 
 
 ### Removed
