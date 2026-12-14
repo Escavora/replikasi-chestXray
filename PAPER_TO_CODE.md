@@ -143,4 +143,16 @@ AUC (Fig 3a, 0,88): kode penulis menghitungnya dengan `roc_auc_score(y_true, y_p
 
 ## 4. Keterbatasan yang diwarisi dari kode penulis
 
-_todo :_
+Hal-hal berikut berasal dari kode penulis dan sengaja dipertahankan di baseline agar hasilnya sebanding dengan paper.
+
+| # | Keterbatasan | Asal | Dampak | Penanganan kami |
+|---|---|---|---|---|
+| 1 | Test set dipakai juga sebagai data validasi | sel 17–20 | Epoch terbaik, penurunan learning rate, dan penghentian pelatihan ikut ditentukan data uji, sehingga hasil cenderung optimistis | Dipertahankan; disebut di bagian Keterbatasan laporan |
+| 2 | Validasi per epoch hanya memakai 608 dari 624 citra (`624 // 32 = 19` langkah) | sel 29 | `val_loss` tidak dihitung dari seluruh data uji | Dipertahankan; evaluasi akhir tetap memakai 624 citra |
+| 3 | Tidak ada seed dan hanya satu angka per model | seluruh notebook | Variasi antar-pelatihan tidak terlihat | Seed 42 ditetapkan; baseline dilatih ulang dengan seed 43 dan 44 (accuracy 92,74 ± 1,93%) |
+| 4 | 53 layer dibekukan tanpa penjelasan | sel 22–26 | Angka ini untuk MobileNetV1; di MobileNetV2 porsinya turun dari ±58% menjadi ±33% | Dipertahankan; jumlah lain (0, 100, 154) diuji di E4 |
+| 5 | Ketidakseimbangan kelas tidak ditangani (data latih 74,3% pneumonia) | sel 27, 29 | Model bisa condong ke kelas pneumonia | Dipertahankan; pembobotan kelas diuji di E5 |
+| 6 | `ReduceLROnPlateau` dengan patience 1 dan `EarlyStopping` dengan patience 3 | sel 20 | Lonjakan `val_loss` di awal dapat menghentikan pelatihan terlalu dini, seperti terlihat di E2 dan E3 | Dipertahankan; patience dilonggarkan di E5 |
+| 7 | AUC dihitung dari label tebakan, bukan probabilitas | sel 47 | Hanya mengukur satu ambang keputusan | Dipertahankan; AUC dari probabilitas dilaporkan sebagai tambahan (98,70%) |
+
+Data latih dan data uji bawaan dataset juga berbeda komposisi: kelas normal 25,7% di `train/` dan 37,5% di `test/`.
