@@ -49,6 +49,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `2026-12-14 23:41 WIB` — `eksperimen/E1/E1.ipynb` is now the actual E1 notebook (grayscale input and z-score normalization, with outputs) instead of an unmodified baseline copy; `E1_romualdus.ipynb` no longer exists (2596b18, @Escavora)
 - `2026-12-14 23:08 WIB` — Report: broken characters in the E3 citation names, a leftover placeholder note in the results table caption, and a discussion section that named E5 as best although the E3 ensemble has the highest F1 (1354aa2, @Escavora)
 
 [Unreleased]: https://github.com/Escavora/replikasi-chestXray/compare/v1.0...HEAD
