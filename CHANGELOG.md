@@ -22,6 +22,7 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `2026-12-11 10:58 WIB` — Baseline MobileNetV2 run results: metrics, training history, training curves, ROC, and confusion matrix (d008d31, @Elfanovianaa)
 - `2026-12-11 10:46 WIB` — Self-contained Colab notebook for the MobileNetV2 baseline, the first notebook that runs end to end without the `src/` pipeline (7b535e7, @Elfanovianaa)
 - `2026-12-08 01:46 WIB` — Run notebooks for the baselines, each experiment, and XAI, with automatic code update and dataset setup on Colab or Kaggle (f616cda, @Escavora)
+- `2026-12-14 11:29 WIB` — E5 experimental results added in `eksperimen/E5/hasil/`, including training curves, confusion matrix, and supporting result files (21b7a59, @juliani23)
 
 ### Changed
 
@@ -30,6 +31,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `2026-12-12 13:46 WIB` — E3 3-seed results moved from `eksperimen/E3/hasil/` to `eksperimen/E3/hasil/E3/` (906ab0d, @Elfanovianaa)
 - `2026-12-11 11:18 WIB` — Baseline notebook and its results now live together in `baseline/` (results in `baseline/hasil/`) (d31a834, @Escavora)
 - `2026-12-11 10:59 WIB` — README and PAPER_TO_CODE describe the notebook-based baseline (e084c74, @Elfanovianaa)
+- `2026-12-14 11:29 WIB` — E5 README updated with experiment results and visualization references (67e1463, @juliani23)
+- `2026-12-14 11:30 WIB` — E5 notebook updated with the latest experiment implementation and documentation (178c3e3, @juliani23)
+
 
 ### Removed
 
