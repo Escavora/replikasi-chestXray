@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| PIC | (isi nama dan NIM) |
+| PIC | Juliani Leony Putri Melati Manalu (123140029) |
 | Notebook | [E5.ipynb](E5.ipynb) |
-| Hasil | [hasil/E5/](hasil/E5/) (dari `MyDrive/hasil/E5_cw_longgar/`), tanpa file model |
+| Hasil | [hasil/](hasil/) (dari `MyDrive/hasil/E5_cw_longgar/`), tanpa file model |
 | Perubahan dari baseline | Loss latih diberi bobot kelas (`class_weight` pada `model.fit`); callback diberi patience lebih besar (profil `longgar`) |
 
 ## Ringkasan
@@ -34,7 +34,6 @@ Buda dkk. (2018) menunjukkan bahwa ketidakseimbangan kelas menurunkan kinerja CN
 
 ### 2.1 Perubahan dibanding baseline
 
-![Arsitektur E5: MobileNetV2 dengan bobot kelas dan callback longgar](diagram/arsitektur_E5.png)
 
 | | Baseline | E5 |
 |---|---|---|
@@ -109,9 +108,9 @@ Capaian terhadap paper (rata-rata E5): accuracy 102,11%, precision 107,74%, reca
 
 Kurva menampilkan `val_loss` dan `val_ce`, akurasi latih dan validasi, learning rate, serta suku L2 per epoch untuk tiga seed.
 
-![Kurva pelatihan E5, tiga seed](eksperimen/E5/hasil/kurva_cw_longgar.png)
+![Kurva pelatihan E5, tiga seed](hasil/kurva_cw_longgar.png)
 
-![Confusion matrix E5, tiga seed](eksperimen/E5/hasil/confusion_matrix_cw_longgar.png)
+![Confusion matrix E5, tiga seed](hasil/confusion_matrix_cw_longgar.png)
 
 ### 4.4 Jalannya pelatihan
 
